@@ -21,7 +21,7 @@ import { budgets, calculatorDefaults, channelOrder } from '../config/proposal'
 const none: Extensions = { video: 'none', leadinfo: false, extensionsStartMonth: 1 }
 
 describe('basisprijzen', () => {
-  it('eenmalige opstart is €1.995', () => expect(setupTotal()).toBe(1995))
+  it('eenmalige opstart is €1.650', () => expect(setupTotal()).toBe(1650))
   it('maandelijkse dienstverlening is €1.295', () => expect(managementTotal()).toBe(1295))
   it('basissoftware is circa €28', () => expect(baseSoftwareTotal()).toBe(28))
   it('software inclusief Leadinfo is circa €97', () => expect(softwareTotal({ leadinfo: true })).toBe(97))
@@ -38,35 +38,35 @@ describe('budgetverdeling', () => {
 })
 
 describe('totale investering', () => {
-  it('Growth: 4.023 / 3.323 / 10.669', () => {
+  it('Growth: 3.678 / 3.323 / 10.324', () => {
     const s = investmentSummary('growth', none)
-    expect(s.month1).toBe(4023)
+    expect(s.month1).toBe(3678)
     expect(s.regular).toBe(3323)
-    expect(s.period).toBe(10669)
+    expect(s.period).toBe(10324)
   })
-  it('Accelerate: 5.023 / 4.323 / 13.669', () => {
+  it('Accelerate: 4.678 / 4.323 / 13.324', () => {
     const s = investmentSummary('accelerate', none)
-    expect(s.month1).toBe(5023)
+    expect(s.month1).toBe(4678)
     expect(s.regular).toBe(4323)
-    expect(s.period).toBe(13669)
+    expect(s.period).toBe(13324)
   })
   it('vier video’s vanaf maand 1 voegt €600 per maand toe', () => {
     const s = investmentSummary('growth', { ...none, video: 'video4' })
-    expect(s.month1).toBe(4623)
+    expect(s.month1).toBe(4278)
     expect(s.regular).toBe(3923)
-    expect(s.period).toBe(10669 + 1800)
+    expect(s.period).toBe(10324 + 1800)
   })
   it('acht video’s vanaf maand 2 voegt €900 toe in maand 2 en 3', () => {
     const s = investmentSummary('accelerate', { ...none, video: 'video8', extensionsStartMonth: 2 })
-    expect(s.month1).toBe(5023)
+    expect(s.month1).toBe(4678)
     expect(s.regular).toBe(5223)
-    expect(s.period).toBe(13669 + 1800)
+    expect(s.period).toBe(13324 + 1800)
   })
   it('Leadinfo voegt €69 per maand toe', () => {
     const s = investmentSummary('growth', { ...none, leadinfo: true })
-    expect(s.month1).toBe(4092)
+    expect(s.month1).toBe(3747)
     expect(s.regular).toBe(3392)
-    expect(s.period).toBe(10669 + 207)
+    expect(s.period).toBe(10324 + 207)
   })
   it('videopakketten zijn exclusief: één video-optie tegelijk', () => {
     const s = investmentSummary('growth', { ...none, video: 'video8' })
@@ -155,7 +155,7 @@ describe('SEO/GEO-blogpakketten', () => {
     expect(blogPackages.some((p) => p.id === recommendedBlogPackage)).toBe(true)
   })
   it('blogpakketten tellen niet mee in de investering', () => {
-    expect(investmentSummary('growth').month1).toBe(4023)
+    expect(investmentSummary('growth').month1).toBe(3678)
   })
 })
 
@@ -172,11 +172,18 @@ describe('vergelijking Hey Marketing', () => {
   })
   it('Studio JAPI bij hetzelfde budget van € 3.000, zonder software', () => {
     const j = japiComparable(3000)
-    expect(j.month1).toBe(4995)
+    expect(j.month1).toBe(4650)
     expect(j.regular).toBe(4295)
-    expect(j.period).toBe(13585)
-    expect(j.fees).toBe(4585)
-    expect(competitorSummary().period - j.period).toBe(1355)
+    expect(j.period).toBe(13240)
+    expect(j.fees).toBe(4240)
+    expect(competitorSummary().period - j.period).toBe(1700)
     expect((competitorSummary().management - j.management) * 12).toBe(5580)
+  })
+})
+
+describe('opstart gelijk aan 22 uur', () => {
+  it('eerste jaar bureaukosten verschil met Hey Marketing', () => {
+    const h = competitorSummary(); const j = japiComparable(3000)
+    expect(h.setup + h.management * 11 - (j.setup + j.management * 11)).toBe(5885)
   })
 })

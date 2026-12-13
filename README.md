@@ -42,7 +42,7 @@ Alle bedragen, budgetten, aannames en softwarekosten staan centraal in:
 bron/src/config/proposal.ts
 ```
 
-Alle berekeningen staan in `bron/src/lib/calc.ts`. Wijzig je een bedrag in de config, dan werkt dit automatisch door in prijsoverzichten, budgetgrafieken, prognoses, calculators, het dashboard, de investeringsvergelijking, het persoonlijke overzicht, de mailto-tekst en de printversie. Draai daarna `npm run test`: de tests controleren de afgesproken eindbedragen (bijvoorbeeld Growth €4.023 / €3.323 / €10.669) en falen bewust als een bedrag afwijkt, zodat je de tests bewust bijwerkt.
+Alle berekeningen staan in `bron/src/lib/calc.ts`. Wijzig je een bedrag in de config, dan werkt dit automatisch door in prijsoverzichten, budgetgrafieken, prognoses, calculators, het dashboard, de investeringsvergelijking, het persoonlijke overzicht, de mailto-tekst en de printversie. Draai daarna `npm run test`: de tests controleren de afgesproken eindbedragen (bijvoorbeeld Growth €3.678 / €3.323 / €10.324) en falen bewust als een bedrag afwijkt, zodat je de tests bewust bijwerkt.
 
 | Wat | Waar |
 | --- | --- |
