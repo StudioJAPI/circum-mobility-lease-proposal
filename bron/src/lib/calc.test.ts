@@ -31,9 +31,9 @@ describe('budgetverdeling', () => {
   it('Growth telt op tot €2.000', () => expect(adBudget('growth')).toBe(2000))
   it('Accelerate telt op tot €3.000', () => expect(adBudget('accelerate')).toBe(3000))
   it('verdeling klopt per kanaal', () => {
-    expect(budgets.growth.allocation).toEqual({ meta: 800, linkedin: 650, google: 350, retargeting: 200 })
-    expect(budgets.accelerate.allocation).toEqual({ meta: 1200, linkedin: 1000, google: 500, retargeting: 300 })
-    expect(channelOrder).toHaveLength(4)
+    expect(budgets.growth.allocation).toEqual({ meta: 950, linkedin: 800, retargeting: 250 })
+    expect(budgets.accelerate.allocation).toEqual({ meta: 1400, linkedin: 1250, retargeting: 350 })
+    expect(channelOrder).toHaveLength(3)
   })
 })
 
@@ -78,18 +78,18 @@ describe('zichtbaarheid en klikken', () => {
   it('maandelijkse vertoningen afgerond', () => {
     const g = totalImpressions('growth')
     const a = totalImpressions('accelerate')
-    expect(roundTo(g.min, 1000)).toBe(59000)
-    expect(roundTo(g.max, 1000)).toBe(119000)
-    expect(roundTo(a.min, 1000)).toBe(89000)
-    expect(roundTo(a.max, 1000)).toBe(179000)
+    expect(roundTo(g.min, 1000)).toBe(70000)
+    expect(roundTo(g.max, 1000)).toBe(140000)
+    expect(roundTo(a.min, 1000)).toBe(103000)
+    expect(roundTo(a.max, 1000)).toBe(206000)
   })
   it('maandelijkse klikken afgerond', () => {
     const g = totalClicks('growth')
     const a = totalClicks('accelerate')
-    expect(roundTo(g.min, 10)).toBe(590)
-    expect(Math.round(g.max)).toBe(1475)
-    expect(roundTo(a.min, 10)).toBe(880)
-    expect(roundTo(a.max, 10)).toBe(2210)
+    expect(roundTo(g.min, 10)).toBe(650)
+    expect(roundTo(g.max, 5)).toBe(1635)
+    expect(roundTo(a.min, 10)).toBe(960)
+    expect(roundTo(a.max, 5)).toBe(2395)
   })
   it('klikken bij gemiddelde klikprijs', () => {
     expect(clicksAtCpc('growth', 2)).toBe(1000)
@@ -98,13 +98,13 @@ describe('zichtbaarheid en klikken', () => {
 })
 
 describe('leadscenario’s', () => {
-  it('Growth 6 / 20 / 44 en Accelerate 9 / 30 / 66', () => {
-    expect(scenarioResults('growth').map((s) => s.roundedLeads)).toEqual([6, 20, 44])
-    expect(scenarioResults('accelerate').map((s) => s.roundedLeads)).toEqual([9, 30, 66])
+  it('Growth 7 / 22 / 49 en Accelerate 10 / 33 / 72', () => {
+    expect(scenarioResults('growth').map((s) => s.roundedLeads)).toEqual([7, 22, 49])
+    expect(scenarioResults('accelerate').map((s) => s.roundedLeads)).toEqual([10, 33, 72])
   })
-  it('advertentiekosten per aanvraag middenscenario = €100', () => {
-    expect(scenarioResults('growth')[1].adCostPerLead).toBe(100)
-    expect(scenarioResults('accelerate')[1].adCostPerLead).toBe(100)
+  it('advertentiekosten per aanvraag middenscenario circa €91', () => {
+    expect(Math.round(scenarioResults('growth')[1].adCostPerLead!)).toBe(91)
+    expect(Math.round(scenarioResults('accelerate')[1].adCostPerLead!)).toBe(91)
   })
 })
 
@@ -136,13 +136,13 @@ describe('rendementscalculator', () => {
 })
 
 describe('presentatie bandbreedtes', () => {
-  it('klikken 590–1.475 en 880–2.210', () => {
-    expect(fmtClickRange(totalClicks('growth')).replace(/\s/g, '')).toBe('590tot1.475')
-    expect(fmtClickRange(totalClicks('accelerate')).replace(/\s/g, '')).toBe('880tot2.210')
+  it('klikken 650 tot 1.635 en 960 tot 2.395', () => {
+    expect(fmtClickRange(totalClicks('growth')).replace(/\s/g, '')).toBe('650tot1.635')
+    expect(fmtClickRange(totalClicks('accelerate')).replace(/\s/g, '')).toBe('960tot2.395')
   })
-  it('drie maanden vertoningen 177.000–357.000 en 267.000–537.000', () => {
-    expect(impressionsOverMonths(totalImpressions('growth'), 3)).toEqual({ min: 177000, max: 357000 })
-    expect(impressionsOverMonths(totalImpressions('accelerate'), 3)).toEqual({ min: 267000, max: 537000 })
+  it('drie maanden vertoningen 210.000 tot 420.000 en 309.000 tot 618.000', () => {
+    expect(impressionsOverMonths(totalImpressions('growth'), 3)).toEqual({ min: 210000, max: 420000 })
+    expect(impressionsOverMonths(totalImpressions('accelerate'), 3)).toEqual({ min: 309000, max: 618000 })
   })
 })
 

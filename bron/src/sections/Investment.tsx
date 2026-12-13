@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { Kicker, Note, Section } from '../components/ui'
-import { budgetOrder, budgets, leadinfo, managementItems, setupItems, softwareItems, softwareSources, videoOptions, videoOrder, type BudgetId } from '../config/proposal'
+import { budgetOrder, budgets, googleSearchOption, leadinfo, managementItems, setupItems, softwareItems, softwareSources, videoOptions, videoOrder, type BudgetId } from '../config/proposal'
 import { adBudget, baseSoftwareTotal, fmtEur, investmentSummary, managementTotal, noExtensions, setupTotal } from '../lib/calc'
 import { useProposal } from '../state'
 
@@ -9,28 +9,39 @@ function Card({ id }: { id: BudgetId }) {
   const { budget, setBudget } = useProposal()
   const s = investmentSummary(id, noExtensions)
   const active = budget === id
+  const sub = active ? 'text-white/75' : 'text-mute'
+  const line = active ? 'border-white/20' : 'border-line'
   return (
     <div className={`avoid-break flex h-full flex-col rounded-xl2 p-8 ${active ? 'bg-blue text-white shadow-xl' : 'bg-white'}`}>
       <div className="flex items-center justify-between">
         <p className="text-2xl font-medium">{budgets[id].name}</p>
         {active && <span className="rounded-full bg-sun px-3 py-1 text-xs font-semibold text-ink">Gekozen</span>}
       </div>
-      <p className={active ? 'text-white/80' : 'text-mute'}>{budgets[id].tagline} Advertentiebudget {fmtEur(adBudget(id))} per maand.</p>
-      <dl className="mt-8 space-y-5">
-        <div>
-          <dt className={`text-sm ${active ? 'text-white/75' : 'text-mute'}`}>Eerste maand</dt>
-          <dd className="num text-4xl font-medium" data-testid={`${id}-month1`}>{fmtEur(s.month1)}</dd>
+      <p className={sub}>{budgets[id].tagline}</p>
+
+      <div className={`mt-6 rounded-xl2 p-5 ${active ? 'bg-white text-ink' : 'bg-paper'}`}>
+        <p className="text-sm font-semibold text-blue">Kosten Studio JAPI</p>
+        <div className="mt-2 flex items-end justify-between gap-4">
+          <p><span className="num text-4xl font-medium">{fmtEur(managementTotal())}</span> <span className="text-sm text-mute">per maand, vanaf maand 2</span></p>
         </div>
-        <div>
-          <dt className={`text-sm ${active ? 'text-white/75' : 'text-mute'}`}>Daarna per maand</dt>
-          <dd className="num text-4xl font-medium" data-testid={`${id}-regular`}>{fmtEur(s.regular)}</dd>
-        </div>
-        <div className={`border-t pt-5 ${active ? 'border-white/20' : 'border-line'}`}>
-          <dt className={`text-sm ${active ? 'text-white/75' : 'text-mute'}`}>Totaal eerste drie maanden</dt>
-          <dd className="num text-2xl font-medium" data-testid={`${id}-period`}>{fmtEur(s.period)}</dd>
-        </div>
+        <p className="mt-1 text-sm text-mute">Plus {fmtEur(setupTotal())} eenmalig voor de opstart in maand 1.</p>
+      </div>
+
+      <div className={`mt-3 rounded-xl2 border-2 border-dashed p-5 ${active ? 'border-white/40' : 'border-line'}`}>
+        <p className={`text-sm font-semibold ${active ? 'text-sun' : 'text-ink'}`}>Advertentiebudget</p>
+        <p className="mt-2"><span className="num text-3xl font-medium">{fmtEur(adBudget(id))}</span> <span className={`text-sm ${sub}`}>per maand</span></p>
+        <p className={`mt-1 text-sm ${sub}`}>Betaalt u rechtstreeks aan Meta en LinkedIn. Hier verdienen wij niets aan.</p>
+      </div>
+
+      <p className={`mt-3 text-sm ${sub}`}>Externe software: circa {fmtEur(baseSoftwareTotal())} per maand.</p>
+
+      <dl className={`mt-6 border-t pt-5 text-sm ${line}`}>
+        <p className={`mb-2 font-semibold ${active ? 'text-white' : 'text-ink'}`}>Totaal, inclusief advertentiebudget en software</p>
+        <div className="flex justify-between py-1"><dt className={sub}>Eerste maand</dt><dd className="num" data-testid={`${id}-month1`}>{fmtEur(s.month1)}</dd></div>
+        <div className="flex justify-between py-1"><dt className={sub}>Daarna per maand</dt><dd className="num" data-testid={`${id}-regular`}>{fmtEur(s.regular)}</dd></div>
+        <div className="flex justify-between py-1 font-semibold"><dt>Eerste drie maanden</dt><dd className="num" data-testid={`${id}-period`}>{fmtEur(s.period)}</dd></div>
       </dl>
-      <p className={`mt-6 text-xs ${active ? 'text-white/70' : 'text-mute'}`}>Inclusief advertentiebudget en software, exclusief btw.</p>
+      <p className={`mt-4 text-xs ${sub}`}>Alle bedragen exclusief btw.</p>
       <button onClick={() => setBudget(id)} aria-pressed={active} className={`no-print mt-6 ${active ? 'btn-light' : 'btn-primary'}`}>
         {active ? `${budgets[id].name} is gekozen` : `Kies ${budgets[id].name}`}
       </button>
@@ -129,7 +140,14 @@ function Options() {
         <div className="rounded-xl2 bg-ink p-7 text-white" aria-live="polite">
           <p className="text-sm font-semibold text-sun">Uw overzicht</p>
           <p className="mt-1 text-xl font-medium">{budgets[budget].name}{ext.video !== 'none' ? ` + ${ext.video === 'video4' ? '4' : '8'} video’s` : ''}{ext.leadinfo ? ' + Leadinfo' : ''}</p>
-          <dl className="mt-6 space-y-3">
+          <dl className="mt-6 space-y-2 border-b border-white/20 pb-4 text-sm">
+            <div className="flex justify-between"><dt className="text-white/70">Studio JAPI, eenmalig</dt><dd className="num">{fmtEur(setupTotal())}</dd></div>
+            <div className="flex justify-between"><dt className="text-white/70">Studio JAPI, per maand{ext.video !== 'none' ? ' incl. video' : ''}</dt><dd className="num">{fmtEur(managementTotal() + videoOptions[ext.video].amount)}</dd></div>
+            <div className="flex justify-between"><dt className="text-white/70">Advertentiebudget, per maand</dt><dd className="num">{fmtEur(adBudget(budget))}</dd></div>
+            <div className="flex justify-between"><dt className="text-white/70">Software, per maand</dt><dd className="num">circa {fmtEur(baseSoftwareTotal() + (ext.leadinfo ? leadinfo.amount : 0))}</dd></div>
+          </dl>
+          <p className="mt-4 text-xs font-semibold text-sun">Totaal, alles bij elkaar</p>
+          <dl className="mt-2 space-y-3">
             <div className="flex justify-between"><dt className="text-white/70">Eerste maand</dt><dd className="num font-medium" data-testid="cfg-month1">{fmtEur(s.month1)}</dd></div>
             <div className="flex justify-between"><dt className="text-white/70">Daarna per maand</dt><dd className="num font-medium" data-testid="cfg-regular">{fmtEur(s.regular)}</dd></div>
             <div className="flex justify-between border-t border-white/20 pt-3 text-lg"><dt>Eerste drie maanden</dt><dd className="num font-semibold" data-testid="cfg-period">{fmtEur(s.period)}</dd></div>
@@ -146,14 +164,21 @@ export function Investment() {
     <Section id="investering" tone="paper" label="Investering">
       <Kicker no="10">Investering</Kicker>
       <div className="grid gap-6 lg:grid-cols-12">
-        <h2 className="h2 lg:col-span-7">Twee budgetten. Precies dezelfde aanpak.</h2>
-        <p className="lead lg:col-span-5">Ons werk en onze vergoeding zijn bij beide gelijk. U kiest alleen hoeveel u in advertenties wilt steken.</p>
+        <h2 className="h2 lg:col-span-7">Onze kosten en uw advertentiebudget, apart in beeld.</h2>
+        <p className="lead lg:col-span-5">Onze vergoeding is bij beide opties gelijk: {fmtEur(setupTotal())} eenmalig en {fmtEur(managementTotal())} per maand. U kiest alleen hoeveel advertentiebudget u rechtstreeks aan Meta en LinkedIn betaalt.</p>
       </div>
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {budgetOrder.map((id) => <Card key={id} id={id} />)}
       </div>
       <Details />
       <Options />
+      <div className="mt-6 flex flex-col gap-2 rounded-xl2 border-2 border-dashed border-line p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-medium">Later uitbreiden met {googleSearchOption.name}</p>
+          <p className="mt-1 max-w-3xl text-sm text-mute">{googleSearchOption.text}</p>
+        </div>
+        <span className="shrink-0 rounded-full bg-paper px-4 py-2 text-sm">Altijd mogelijk, in overleg</span>
+      </div>
       <Note className="mt-8">Voorgestelde startperiode: drie maanden. Dit overzicht is een voorstel, geen overeenkomst.</Note>
     </Section>
   )

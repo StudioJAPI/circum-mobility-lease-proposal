@@ -17,7 +17,6 @@ const tools = [
   { g: 'Advertentieplatformen', items: [
     ['Meta Pixel en Conversions API', 'Testdeelnames en aanvragen terugkoppelen aan Meta.'],
     ['LinkedIn Insight Tag en Conversions API', 'Testdeelnames en aanvragen terugkoppelen aan LinkedIn.'],
-    ['Google Ads-conversietracking', 'Resultaten van zoekadvertenties meten.'],
   ] },
   { g: 'Betrouwbaar en commercieel', items: [
     ['TAGGRS', 'Server-side tracking: betrouwbaarder meten, minder dataverlies.'],

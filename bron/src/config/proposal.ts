@@ -11,16 +11,15 @@
  */
 
 export type BudgetId = 'growth' | 'accelerate'
-export type ChannelId = 'meta' | 'linkedin' | 'google' | 'retargeting'
+export type ChannelId = 'meta' | 'linkedin' | 'retargeting'
 
 export const channels: Record<ChannelId, { label: string; short: string }> = {
   meta: { label: 'Meta Advertising', short: 'Meta' },
   linkedin: { label: 'LinkedIn Advertising', short: 'LinkedIn' },
-  google: { label: 'Google Search', short: 'Google Search' },
   retargeting: { label: 'Retargeting', short: 'Retargeting' },
 }
 
-export const channelOrder: ChannelId[] = ['meta', 'linkedin', 'google', 'retargeting']
+export const channelOrder: ChannelId[] = ['meta', 'linkedin', 'retargeting']
 
 export interface BudgetOption {
   id: BudgetId
@@ -37,7 +36,7 @@ export const budgets: Record<BudgetId, BudgetOption> = {
     tagline: 'Gecontroleerd groeien.',
     description:
       'Een geschikte mogelijkheid om gecontroleerd te starten, eerste campagnedata te verzamelen en kansrijke proposities te identificeren.',
-    allocation: { meta: 800, linkedin: 650, google: 350, retargeting: 200 },
+    allocation: { meta: 950, linkedin: 800, retargeting: 250 },
   },
   accelerate: {
     id: 'accelerate',
@@ -45,7 +44,7 @@ export const budgets: Record<BudgetId, BudgetOption> = {
     tagline: 'Versneld groeien.',
     description:
       'Een uitgebreidere investering waarmee meer zichtbaarheid, dataverzameling en creatieve experimenten mogelijk zijn.',
-    allocation: { meta: 1200, linkedin: 1000, google: 500, retargeting: 300 },
+    allocation: { meta: 1400, linkedin: 1250, retargeting: 350 },
   },
 }
 
@@ -54,20 +53,18 @@ export const budgetOrder: BudgetId[] = ['growth', 'accelerate']
 /** Eenmalige opstart (inclusief eerste campagne-inrichting en eerste campagnebeheer). */
 export const setupItems = [
   { label: 'Strategie en doelgroepanalyse', amount: 300 },
-  { label: 'Tracking en server-side inrichting', amount: 400 },
-  { label: 'Meta-campagne-inrichting', amount: 275 },
-  { label: 'LinkedIn-campagne-inrichting', amount: 275 },
-  { label: 'Google Search-campagne-inrichting', amount: 225 },
-  { label: 'Rapportageomgeving', amount: 175 },
+  { label: 'Tracking en server-side inrichting', amount: 450 },
+  { label: 'Meta-campagne-inrichting', amount: 350 },
+  { label: 'LinkedIn-campagne-inrichting', amount: 350 },
+  { label: 'Rapportageomgeving', amount: 200 },
 ]
 
 /** Maandelijkse dienstverlening, gerekend vanaf maand 2. */
 export const managementItems = [
-  { label: 'Meta Advertising', amount: 375 },
-  { label: 'LinkedIn Advertising', amount: 375 },
-  { label: 'Google Search Advertising', amount: 175 },
-  { label: 'Trackingbeheer en datacontrole', amount: 75 },
-  { label: 'Strategie, rapportage en projectmanagement', amount: 200 },
+  { label: 'Meta Advertising', amount: 425 },
+  { label: 'LinkedIn Advertising', amount: 425 },
+  { label: 'Trackingbeheer en datacontrole', amount: 100 },
+  { label: 'Strategie, rapportage en projectmanagement', amount: 250 },
 ]
 
 /** Maand waarin de reguliere beheervergoeding start. */
@@ -81,7 +78,6 @@ export const softwareItems = [
   { label: 'Google Tag Manager', amount: 0, note: '€0' },
   { label: 'Google Analytics 4', amount: 0, note: '€0' },
   { label: 'Google Consent Mode V2', amount: 0, note: '€0' },
-  { label: 'Google Ads-conversietracking', amount: 0, note: '€0 aan afzonderlijke licenties' },
   { label: 'Meta Pixel en Conversions API', amount: 0, note: '€0 aan afzonderlijke licenties' },
   { label: 'LinkedIn Insight Tag en Conversions API', amount: 0, note: '€0 aan afzonderlijke licenties' },
   { label: 'Complianz Premium', amount: 6, note: 'Circa €6' },
@@ -128,9 +124,6 @@ export const leadinfo = { label: 'Leadinfo', amount: 69, note: 'Vanaf €69 per 
 export const cpmAssumptions: Record<ChannelId, { min: number; max: number; note: string }> = {
   meta: { min: 10, max: 20, note: 'Meta CPM €10–€20' },
   linkedin: { min: 40, max: 80, note: 'LinkedIn CPM €40–€80' },
-  // Google Search wordt op klikken ingekocht. Deze bandbreedte is een illustratieve
-  // vertoningsbandbreedte (equivalent van €125–€500 per 1.000 vertoningen).
-  google: { min: 125, max: 500, note: 'Illustratieve vertoningsbandbreedte' },
   retargeting: { min: 10, max: 20, note: 'Retargeting CPM €10–€20' },
 }
 
@@ -138,15 +131,14 @@ export const cpmAssumptions: Record<ChannelId, { min: number; max: number; note:
 export const cpcAssumptions: Record<ChannelId, { min: number; max: number }> = {
   meta: { min: 0.8, max: 2 },
   linkedin: { min: 6, max: 15 },
-  google: { min: 3, max: 8 },
   retargeting: { min: 0.8, max: 2 },
 }
 
 /** Drie illustratieve leadscenario's. */
 export const leadScenarios = [
-  { id: 'voorzichtig', label: 'Voorzichtig', clicks: { growth: 600, accelerate: 900 }, conversion: 0.01 },
-  { id: 'midden', label: 'Midden', clicks: { growth: 1000, accelerate: 1500 }, conversion: 0.02 },
-  { id: 'gunstig', label: 'Gunstig', clicks: { growth: 1475, accelerate: 2210 }, conversion: 0.03 },
+  { id: 'voorzichtig', label: 'Voorzichtig', clicks: { growth: 650, accelerate: 960 }, conversion: 0.01 },
+  { id: 'midden', label: 'Midden', clicks: { growth: 1100, accelerate: 1650 }, conversion: 0.02 },
+  { id: 'gunstig', label: 'Gunstig', clicks: { growth: 1635, accelerate: 2395 }, conversion: 0.03 },
 ] as const
 
 /** Standaardwaarden rendementscalculator (fictief en aanpasbaar). */
@@ -252,4 +244,10 @@ export const competitor = {
   channels: 'Meta en LinkedIn, plus retargeting via Meta',
   tracking: 'Google Tag Manager, cookiebanner, server-side tracking via Taggrs, Leadinfo en offline conversietracking',
   extras: 'Niet opgenomen',
+}
+
+/** Google Search: geen onderdeel van het advies (budget te laag), wel altijd later toe te voegen. */
+export const googleSearchOption = {
+  name: 'Google Search',
+  text: 'Bij dit advertentiebudget adviseren wij om te focussen op Meta en LinkedIn. Google Search is altijd later toe te voegen, bijvoorbeeld wanneer het advertentiebudget groeit. Wij richten het dan in en beheren het op dezelfde manier.',
 }

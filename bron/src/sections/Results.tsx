@@ -5,7 +5,7 @@ import { budgets, calculatorDefaults, channelOrder, channels, type ChannelId } f
 import { adBudget, calculate, clicksRange, fmtClickRange, fmtEur, fmtNum, fmtNum1, fmtRange, impressionsRange, scenarioResults, totalClicks, totalImpressions } from '../lib/calc'
 import { useProposal } from '../state'
 
-const color: Record<ChannelId, string> = { linkedin: '#181818', meta: '#3333FF', google: '#30A9FF', retargeting: '#FFCE59' }
+const color: Record<ChannelId, string> = { linkedin: '#181818', meta: '#3333FF', retargeting: '#FFCE59' }
 const tt = { borderRadius: 12, border: '1px solid #E4E4E4', fontSize: 12 }
 
 export function Forecast() {
@@ -122,7 +122,7 @@ export function Forecast() {
         </div>
       </div>
       <Note className="mt-6">
-        Illustratieve rekenvoorbeelden, geen garantie. Aannames: CPM Meta en retargeting € 10 tot € 20, LinkedIn € 40 tot € 80; klikprijs Meta € 0,80 tot € 2, LinkedIn € 6 tot € 15, Google € 3 tot € 8; 1 tot 3 procent van de klikken doet een aanvraag. Vertoningen zijn geen unieke personen en niet iedere aanvraag komt van een beslisser. Een hoger budget geeft meer ruimte, maar geen evenredig hoger resultaat.
+        Illustratieve rekenvoorbeelden, geen garantie. Aannames: CPM Meta en retargeting € 10 tot € 20, LinkedIn € 40 tot € 80; klikprijs Meta en retargeting € 0,80 tot € 2, LinkedIn € 6 tot € 15; 1 tot 3 procent van de klikken doet een aanvraag. Vertoningen zijn geen unieke personen en niet iedere aanvraag komt van een beslisser. Een hoger budget geeft meer ruimte, maar geen evenredig hoger resultaat.
       </Note>
     </Section>
   )

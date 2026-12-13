@@ -1,10 +1,9 @@
 import { ArrowRight, Check, X as Cross } from 'lucide-react'
 import { CircumLogo, CircumMark, JapiLogo } from '../components/Logos'
 import { Kicker, Note, Reveal, Section } from '../components/ui'
-import { fmtEur, investmentSummary } from '../lib/calc'
+import { fmtEur, managementTotal, setupTotal } from '../lib/calc'
 
 export function Hero() {
-  const from = investmentSummary('growth').regular
   return (
     <header id="top" className="relative overflow-hidden bg-paper pt-[72px]">
       <div className="page grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-20">
@@ -50,8 +49,8 @@ export function Hero() {
           {[
             ['Het doel', 'Zakelijke beslissers de leasetest laten doen en omzetten in aanvragen.'],
             ['Voor wie', 'Ondernemers, directeuren en wagenparkbeheerders die over lease beslissen.'],
-            ['Hoe', 'LinkedIn, Meta, Google Search en retargeting, met meting tot het contract.'],
-            ['Investering', `Vanaf ${fmtEur(from)} per maand, inclusief advertentiebudget.`],
+            ['Hoe', 'LinkedIn, Meta en retargeting, met meting tot het contract.'],
+            ['Onze kosten', `${fmtEur(setupTotal())} eenmalig en ${fmtEur(managementTotal())} per maand. Het advertentiebudget komt hier los bij.`],
           ].map(([t, d]) => (
             <div key={t} className="bg-white p-6">
               <p className="text-sm font-semibold text-blue">{t}</p>
@@ -108,7 +107,7 @@ export function Opportunities() {
     ['Van auto naar oplossing', 'Ondernemers zoeken geen auto, maar een slimme zakelijke keuze. De test laat dat direct zien.'],
     ['Vertrouwen opbouwen', 'Lease is een grote beslissing. Door de mensen achter Circum te laten zien, wordt de stap naar contact kleiner.'],
     ['De juiste beslissers', 'Het offerteformulier vraagt al of iemand berijder of beslisser is. Die informatie gebruiken we om campagnes te verbeteren.'],
-    ['Actieve en latente vraag', 'Google bereikt wie nu zoekt. LinkedIn en Meta bereiken wie binnenkort een contract moet vervangen.'],
+    ['Eerder dan de concurrent', 'Wie actief zoekt, heeft vaak al offertes opgevraagd. Via LinkedIn en Meta bereiken we ondernemers eerder, bijvoorbeeld als hun contract binnenkort afloopt.'],
   ]
   return (
     <Section id="kansen" tone="paper" label="Groeikansen">
@@ -133,10 +132,10 @@ export function Audience() {
   const yes = ['Ondernemers en DGA’s', 'Directeuren en CFO’s', 'Wagenpark- en mobiliteitsmanagers met mandaat', 'Inkoopmanagers met mandaat', 'Zzp’ers die zelf beslissen']
   const no = ['Medewerkers die alleen in de leaseauto rijden', 'Particulieren op zoek naar private lease']
   const segments = [
-    { t: 'Zzp’ers', need: 'Duidelijkheid, gemak en persoonlijk advies', who: 'De ondernemer zelf', channel: 'Meta en Google Search', msg: 'Ontdek in een paar minuten welke lease bij u past.' },
+    { t: 'Zzp’ers', need: 'Duidelijkheid, gemak en persoonlijk advies', who: 'De ondernemer zelf', channel: 'Meta en retargeting', msg: 'Ontdek in een paar minuten welke lease bij u past.' },
     { t: 'MKB-eigenaren', need: 'Tijd besparen, overzicht, goede voorwaarden', who: 'Eigenaar, DGA of directeur', channel: 'Meta en LinkedIn', msg: 'Minder tijd kwijt aan lease. Meer tijd voor uw onderneming.' },
-    { t: 'Bedrijven met een wagenpark', need: 'Kosten beheersen en contracten optimaliseren', who: 'CFO, wagenpark- of mobiliteitsmanager', channel: 'LinkedIn en Google Search', msg: 'Is uw huidige wagenpark nog de beste keuze?' },
-    { t: 'Bedrijven met bedrijfswagens', need: 'Betrouwbaarheid en een snelle afhandeling', who: 'Eigenaar of operationeel directeur', channel: 'Meta en Google Search', msg: 'Uw bedrijfswagens moeten rijden. Wij regelen de rest.' },
+    { t: 'Bedrijven met een wagenpark', need: 'Kosten beheersen en contracten optimaliseren', who: 'CFO, wagenpark- of mobiliteitsmanager', channel: 'LinkedIn en retargeting', msg: 'Is uw huidige wagenpark nog de beste keuze?' },
+    { t: 'Bedrijven met bedrijfswagens', need: 'Betrouwbaarheid en een snelle afhandeling', who: 'Eigenaar of operationeel directeur', channel: 'Meta', msg: 'Uw bedrijfswagens moeten rijden. Wij regelen de rest.' },
   ]
   return (
     <Section id="doelgroep" tone="white" label="Doelgroep">

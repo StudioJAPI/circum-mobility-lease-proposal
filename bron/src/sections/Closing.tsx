@@ -2,7 +2,7 @@ import { Check, Mail, Phone, Printer, Star } from 'lucide-react'
 import { CircumLogo, JapiLogo } from '../components/Logos'
 import { Kicker, Note, Section } from '../components/ui'
 import { blogPackageIncludes, blogPackagePeriodDays, blogPackages, budgets, client, competitor, initialPeriodMonths, leadinfo, recommendedBlogPackage, studioJapi, videoOptions } from '../config/proposal'
-import { competitorSummary, fmtEur, investmentSummary, japiComparable } from '../lib/calc'
+import { adBudget, competitorSummary, fmtEur, investmentSummary, japiComparable, managementTotal, setupTotal } from '../lib/calc'
 import { useProposal } from '../state'
 
 export function Comparison() {
@@ -25,10 +25,10 @@ export function Comparison() {
     ['Eerste drie maanden', (x) => fmtEur(x.period)],
   ]
   const scope: [string, string, string][] = [
-    ['Advertentiekanalen', 'Meta, LinkedIn, Google Search en retargeting', competitor.channels],
-    ['Gevonden worden bij een actieve zoekvraag', 'Ja, met Google Search-campagnes naar de leasetest', 'Nee, geen Google-campagnes'],
+    ['Advertentiekanalen', 'Meta en LinkedIn, plus retargeting via Meta én LinkedIn', competitor.channels],
+    ['Google Search', 'Altijd later toe te voegen', 'Niet opgenomen'],
     ['Advertentiebudget', 'Zelf kiezen: € 2.000 of € 3.000', `Vast ${fmtEur(competitor.adBudget)}`],
-    ['Tracking', 'GTM, GA4, Complianz met Consent Mode V2, Meta en LinkedIn Conversions API, Google Ads, TAGGRS en CRM-koppeling', competitor.tracking],
+    ['Tracking', 'GTM, GA4, Complianz met Consent Mode V2, Meta en LinkedIn Conversions API, TAGGRS en CRM-koppeling', competitor.tracking],
     ['Leadinfo', 'Optioneel, vanaf € 69 per maand', 'Opgenomen in de inrichting'],
     ['SEO, GEO en video', 'Optioneel, met vaste pakketprijzen', competitor.extras],
   ]
@@ -36,7 +36,7 @@ export function Comparison() {
     <Section id="vergelijking" tone="white" label={`Vergelijking met ${competitor.name}`}>
       <Kicker no="11">Vergelijking</Kicker>
       <div className="grid gap-6 lg:grid-cols-12">
-        <h2 className="h2 lg:col-span-7">Meer kanalen. <span className="swoosh">Lagere kosten.</span></h2>
+        <h2 className="h2 lg:col-span-7">Dezelfde kanalen. <span className="swoosh">Lagere kosten.</span></h2>
         <p className="lead lg:col-span-5">Naast elkaar bij hetzelfde advertentiebudget van {fmtEur(competitor.adBudget)} per maand: het voorstel van {competitor.name} en dat van Studio JAPI.</p>
       </div>
 
@@ -95,7 +95,7 @@ export function Comparison() {
       <div className="mt-8 rounded-xl2 bg-blue-soft p-6">
         <p className="font-semibold">Kort gezegd</p>
         <p className="mt-2 text-ink/80">
-          Bij hetzelfde advertentiebudget krijgt Circum bij Studio JAPI een extra kanaal (Google Search), uitgebreidere meting en een lager tarief. Wilt u kleiner beginnen, dan kan dat met Growth ({fmtEur(2000)} advertentiebudget), met exact dezelfde dienstverlening.
+          Bij hetzelfde advertentiebudget en dezelfde kanalen betaalt Circum bij Studio JAPI minder, met uitgebreidere meting en retargeting op zowel Meta als LinkedIn. Wilt u kleiner beginnen, dan kan dat met Growth ({fmtEur(2000)} advertentiebudget), met exact dezelfde dienstverlening.
         </p>
       </div>
       <Note className="mt-4">
@@ -264,6 +264,7 @@ export function Cta() {
                 <div className="flex justify-between"><dt className="text-mute">Eerste maand</dt><dd className="num">{fmtEur(s.month1)}</dd></div>
                 <div className="flex justify-between"><dt className="text-mute">Daarna per maand</dt><dd className="num">{fmtEur(s.regular)}</dd></div>
               </dl>
+              <p className="mt-2 text-xs text-mute">Inclusief {fmtEur(adBudget(budget))} advertentiebudget per maand. Kosten Studio JAPI: {fmtEur(setupTotal())} eenmalig en {fmtEur(managementTotal())} per maand.</p>
               <div className="mt-6 space-y-2 border-t border-line pt-5 text-sm">
                 <a href={`mailto:${studioJapi.email}`} className="flex items-center gap-3 hover:text-blue"><Mail className="h-4 w-4" /> {studioJapi.email}</a>
                 <a href={`tel:${studioJapi.phoneHref}`} className="flex items-center gap-3 hover:text-blue"><Phone className="h-4 w-4" /> {studioJapi.phoneDisplay}</a>

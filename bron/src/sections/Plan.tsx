@@ -14,7 +14,7 @@ const stages = [
   {
     k: 'Test doen',
     goal: 'Zoveel mogelijk relevante bezoekers starten en voltooien de test.',
-    how: 'Google Search vangt actieve zoekers op. Advertenties linken direct naar de test, niet naar de homepage.',
+    how: 'Advertenties linken direct naar de test, niet naar de homepage. Zo is de stap zo klein mogelijk.',
     measure: 'Test gestart, test afgerond, afhaakmoment',
   },
   {
@@ -46,14 +46,6 @@ const channels = [
     role: 'Bekendheid bij ondernemers',
     text: 'Facebook en Instagram geven groot bereik tegen lage kosten. Ideaal om ondernemers die nog niet zoeken te laten kennismaken met de test.',
     formats: 'Feed, Stories en Reels, carrousels',
-    dark: false,
-  },
-  {
-    key: 'google' as const,
-    name: 'Google Search',
-    role: 'Gevonden worden bij een actieve vraag',
-    text: 'Wie zoekt op bijvoorbeeld “zakelijke lease vergelijken” of “financial lease of operational lease”, ziet Circum bovenaan met de test als eerste stap.',
-    formats: 'Responsive Search Ads met sitelinks naar de test',
     dark: false,
   },
   {
@@ -106,12 +98,12 @@ export function Channels() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
           <Kicker no="05">Kanalen</Kicker>
-          <h2 className="h2">Drie kanalen plus retargeting.</h2>
-          <p className="lead mt-5">Het maandbudget per kanaal wisselt mee met uw keuze.</p>
+          <h2 className="h2">LinkedIn, Meta en retargeting.</h2>
+          <p className="lead mt-5">Bij dit budget halen we het meeste uit twee kanalen die elkaar versterken, plus retargeting. Het advertentiebudget per kanaal wisselt mee met uw keuze.</p>
         </div>
         <BudgetSwitch />
       </div>
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {channels.map((c, i) => (
           <Reveal key={c.key} delay={(i % 2) * 0.05}>
             <article className={`avoid-break flex h-full flex-col rounded-xl2 p-7 ${c.dark ? 'bg-ink text-white' : 'bg-paper'}`}>
@@ -122,7 +114,7 @@ export function Channels() {
                 </div>
                 <div className="text-right">
                   <p className="num text-2xl font-medium">{fmtEur(alloc[c.key])}</p>
-                  <p className={`text-xs ${c.dark ? 'text-white/70' : 'text-mute'}`}>per maand</p>
+                  <p className={`text-xs ${c.dark ? 'text-white/70' : 'text-mute'}`}>advertentiebudget</p>
                 </div>
               </div>
               <p className={`mt-4 ${c.dark ? 'text-white/85' : 'text-ink/75'}`}>{c.text}</p>
