@@ -63,11 +63,11 @@ export const setupItems = [
 
 /** Maandelijkse dienstverlening, gerekend vanaf maand 2. */
 export const managementItems = [
-  { label: 'Meta Advertising', amount: 399 },
-  { label: 'LinkedIn Advertising', amount: 399 },
-  { label: 'Google Search Advertising', amount: 199 },
-  { label: 'Trackingbeheer en datacontrole', amount: 99 },
-  { label: 'Strategie, rapportage en projectmanagement', amount: 199 },
+  { label: 'Meta Advertising', amount: 375 },
+  { label: 'LinkedIn Advertising', amount: 375 },
+  { label: 'Google Search Advertising', amount: 175 },
+  { label: 'Trackingbeheer en datacontrole', amount: 75 },
+  { label: 'Strategie, rapportage en projectmanagement', amount: 200 },
 ]
 
 /** Maand waarin de reguliere beheervergoeding start. */
