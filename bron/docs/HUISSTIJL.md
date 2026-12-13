@@ -1,6 +1,6 @@
 # Vastgestelde huisstijlkenmerken
 
-Analyse uitgevoerd op 13 december 2026. Designrichting: circa 65% Circum Mobility Lease, 35% Studio JAPI, met Studio JAPI als afzender.
+Analyse uitgevoerd op 13 december 2026. Designrichting: circa 65% Circum Mobility Lease, 35% Studio JAPI, met Studio JAPI als afzender. Versie 2 volgt de stijl van Circum sterker.
 
 ## Werkwijze en beperkingen
 
@@ -22,16 +22,19 @@ Analyse uitgevoerd op 13 december 2026. Designrichting: circa 65% Circum Mobilit
 | Navigatie | Over ons, Contact, Offerte. | Vastgesteld |
 | Aanvraagproces | Eén offertepagina (/offerte/) met twee formulieren: “Offerte aanvragen” en “Offerte uploaden”. Velden o.a. “Ik ben: berijder / beslisser”, kilometers, looptijd 24–60 maanden, all-risk, vervangend vervoer, winterbanden, brandstofpas. Geen meerstapsformulier. | Vastgesteld |
 
-### Toegepast in het voorstel (voorlopig)
+### Toegepast in het voorstel (versie 2, op basis van aangeleverde logo's en screenshots)
 
-| Token | HEX | Toelichting |
+| Token | HEX | Bron |
 | --- | --- | --- |
-| `blue` | `#2453D6` | Voorlopig Circum-blauw, **te vervangen** door de officiële waarde |
-| `ink` | `#0B1426` | Donkere zakelijke basis |
-| `navy` | `#13254A` | Secundaire donkere tint |
-| `paper` | `#F4F2ED` | Lichte achtergrond met warme ondertoon |
+| `blue` | `#3333FF` | Logo en beeldmerk (gemeten in de aangeleverde bestanden) |
+| `blue-sky` | `#30A9FF` | Hero-afbeelding website |
+| `sun` | `#FFCE59` | Hero-afbeelding website, ook voor de handgetekende onderstreping |
+| `paper` | `#F8F8F8` | Achtergrond website |
+| `ink` | `#181818` | Tekst |
 
-Het officiële Circum-logo wordt automatisch getoond zodra `public/brand/circum-logo.png` is geplaatst. Tot dan toont de site een neutrale woordweergave van de bedrijfsnaam (geen nagemaakt logo).
+- Lettertype: Plus Jakarta Sans (lokaal gehost), in regular gewicht voor grote koppen met krappe letterafstand. Gekozen als benadering van het lettertype op de screenshots; het exacte lettertype van circummobilitylease.nl is niet bevestigd.
+- Vormtaal: afgeronde vlakken, ronde knoppen, handgetekende onderstreping onder een kernwoord, blauw beeldmerk op een geel en lichtblauw vlak.
+- Logo's: `public/brand/circum-logo.png` (blauw), `circum-logo-wit.png` (afgeleid, wit), `circum-beeldmerk.png` en `circum-tegel.png` (aangeleverd door Studio JAPI).
 
 ## Studio JAPI
 
@@ -45,7 +48,6 @@ Het officiële Circum-logo wordt automatisch getoond zodra `public/brand/circum-
 
 ### Toegepast in het voorstel
 
-- **Lila `#A489FD`** als accent op donkere secties, **geel `#F8FF63`** uitsluitend voor labels zoals “Advertentieconcept” en “Demonstratie”.
-- **BlackMango** voor hoofdstuknummers en grote cijfers; **DM Sans** voor alle tekst.
+- Logo van Studio JAPI in navigatie en footer, foto van Jasper en Pim bij Samenwerking. Verder volgt het voorstel de stijl van Circum.
 - Echte foto van Jasper en Pim in “Waarom Studio JAPI?”.
 - Tone of voice van het voorstel: zakelijk “u”, passend bij Circum.

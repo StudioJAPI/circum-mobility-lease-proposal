@@ -175,10 +175,10 @@ export const fmtPct = (r: number, digits = 0) =>
 /** Rond af op een veelvoud (bijv. 1.000 of 10). */
 export const roundTo = (n: number, step: number) => Math.round(n / step) * step
 export const fmtRange = (r: { min: number; max: number }, step = 1) =>
-  `${fmtNum(roundTo(r.min, step))}–${fmtNum(roundTo(r.max, step))}`
+  `${fmtNum(roundTo(r.min, step))} tot ${fmtNum(roundTo(r.max, step))}`
 
 /** Klikbandbreedte zoals gepresenteerd: ondergrens op tientallen, bovengrens op vijftallen. */
-export const fmtClickRange = (r: { min: number; max: number }) => `${fmtNum(roundTo(r.min, 10))}–${fmtNum(roundTo(r.max, 5))}`
+export const fmtClickRange = (r: { min: number; max: number }) => `${fmtNum(roundTo(r.min, 10))} tot ${fmtNum(roundTo(r.max, 5))}`
 
 /** Indicatieve vertoningen over meerdere maanden, op basis van de afgeronde maandtotalen. */
 export const impressionsOverMonths = (r: { min: number; max: number }, months: number) => ({

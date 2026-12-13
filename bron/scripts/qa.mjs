@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core'
 import { mkdirSync } from 'node:fs'
 const url = process.argv[2] || 'http://localhost:4173/'
-const out = 'qa-output'
+const out = process.env.QA_OUT || 'qa-output'
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox'] })
 const results = {}
@@ -35,11 +35,11 @@ for (const [name, vp] of Object.entries({ desktop: { width: 1440, height: 900 },
     const g = (id) => page.locator(`[data-testid="${id}"]`).innerText()
     results.values = { gm1: await g('growth-month1'), greg: await g('growth-regular'), gp: await g('growth-period'), am1: await g('accelerate-month1'), areg: await g('accelerate-regular'), ap: await g('accelerate-period'), cfg: [await g('cfg-month1'), await g('cfg-regular'), await g('cfg-period')] }
     // interact: select accelerate + 8 videos + leadinfo
-    await page.locator('#overzicht [role=radio]', { hasText: 'Accelerate' }).first().click()
-    await page.locator('#overzicht label', { hasText: 'Acht professionele' }).click()
-    await page.locator('#overzicht label', { hasText: 'Leadinfo' }).click()
+    await page.locator('#investering button', { hasText: 'Kies Accelerate' }).click()
+    await page.locator('#investering label', { hasText: '8 video' }).click()
+    await page.locator('#investering label', { hasText: 'Leadinfo' }).click()
     results.valuesAfter = [await g('cfg-month1'), await g('cfg-regular'), await g('cfg-period')]
-    await page.locator('#overzicht label', { hasText: 'Vier professionele' }).click()
+    await page.locator('#investering label', { hasText: '4 video' }).click()
     results.valuesVideo4 = [await g('cfg-month1'), await g('cfg-regular'), await g('cfg-period')]
     results.mailto = (await page.locator('#contact a[href^="mailto:"]').first().getAttribute('href')).slice(0, 400)
     // anchors

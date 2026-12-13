@@ -191,7 +191,18 @@ export const studioJapi = {
 export const client = {
   name: 'Circum Mobility Lease',
   /** Zet op true zodra public/brand/circum-logo.png en circum-logo-wit.png zijn toegevoegd. */
-  logoAvailable: false,
+  logoAvailable: true,
   shortName: 'Circum',
   website: 'https://circummobilitylease.nl/',
+}
+
+/**
+ * JAPIEO: SEO- en GEO-platform van Studio JAPI.
+ * Losse, optionele dienst. Wordt NIET meegerekend in de investering van dit voorstel.
+ * price: null = prijs in overleg (nog niet vastgesteld).
+ */
+export const japieo = {
+  name: 'JAPIEO',
+  price: null as number | null,
+  priceNote: 'Prijs in overleg, los van dit voorstel',
 }

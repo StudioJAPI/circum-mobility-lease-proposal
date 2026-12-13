@@ -137,8 +137,8 @@ describe('rendementscalculator', () => {
 
 describe('presentatie bandbreedtes', () => {
   it('klikken 590–1.475 en 880–2.210', () => {
-    expect(fmtClickRange(totalClicks('growth')).replace(/\s/g, '')).toBe('590–1.475')
-    expect(fmtClickRange(totalClicks('accelerate')).replace(/\s/g, '')).toBe('880–2.210')
+    expect(fmtClickRange(totalClicks('growth')).replace(/\s/g, '')).toBe('590tot1.475')
+    expect(fmtClickRange(totalClicks('accelerate')).replace(/\s/g, '')).toBe('880tot2.210')
   })
   it('drie maanden vertoningen 177.000–357.000 en 267.000–537.000', () => {
     expect(impressionsOverMonths(totalImpressions('growth'), 3)).toEqual({ min: 177000, max: 357000 })

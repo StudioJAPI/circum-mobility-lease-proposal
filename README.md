@@ -12,7 +12,7 @@ Vertrouwelijke, interactieve proposal website waarin Studio JAPI haar marketingv
 - Recharts (donut-, staaf- en funnelgrafieken)
 - Lucide Icons
 - Vitest (rekenlogica) en Playwright Core (browser- en printcontrole)
-- Lettertypen lokaal gehost: DM Sans (`@fontsource/dm-sans`) en BlackMango (`public/fonts`). Geen externe font-CDN, dus geen IP-doorgifte aan derden.
+- Lettertype lokaal gehost: Plus Jakarta Sans (`@fontsource/plus-jakarta-sans`). Geen externe font-CDN, dus geen IP-doorgifte aan derden.
 
 ## Installatie en lokale ontwikkeling
 
@@ -56,14 +56,14 @@ Alle berekeningen staan in `bron/src/lib/calc.ts`. Wijzig je een bedrag in de co
 | Standaardwaarden calculator | `calculatorDefaults` |
 | Fictieve dashboarddata | `dashboardDemo` |
 | Contactgegevens Studio JAPI | `studioJapi` |
+| JAPIEO (SEO en GEO, prijs los van dit voorstel) | `japieo` |
 
 **Interne uurberekeningen, kostprijzen en uurtarieven horen niet in deze repository.** Deze zijn afzonderlijk aan Studio JAPI geleverd.
 
 ## Toekomstige aanpassingen
 
-- **Logo Circum:** plaats het officiële logo als `bron/public/brand/circum-logo.png` (en een witte variant als `bron/public/brand/circum-logo-wit.png`). Zet daarna `logoAvailable: true` in `bron/src/config/proposal.ts`. Zolang dat niet zo is, toont de site een neutrale woordweergave van de bedrijfsnaam.
-- **Huisstijlkleuren Circum:** de exacte HEX-codes konden niet worden vastgesteld (zie `bron/docs/HUISSTIJL.md`). Pas `blue`, `ink` en `navy` aan in `bron/tailwind.config.js` zodra de officiële waarden bekend zijn.
-- **Fotografie:** de beeldcomposities zijn lijnillustraties (`bron/src/components/Scenes.tsx`). Vervang ze door professionele fotografie of eigen beeldmateriaal van Circum.
+- **Logo Circum:** staat in `bron/public/brand/`.
+- **Huisstijl Circum:** kleuren in `bron/tailwind.config.js`, toelichting in `bron/docs/HUISSTIJL.md`.
 - **Teksten:** iedere sectie staat in `bron/src/sections/`.
 
 ## Mappenstructuur en publicatie via GitHub Pages

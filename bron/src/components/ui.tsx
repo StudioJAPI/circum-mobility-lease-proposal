@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { useState, type ReactNode } from 'react'
-import { ChevronDown, Info } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Info } from 'lucide-react'
 import { budgetOrder, budgets, type BudgetId } from '../config/proposal'
 import { useProposal } from '../state'
 import { adBudget, fmtEur } from '../lib/calc'
@@ -12,83 +12,55 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
     <motion.div
       data-reveal
       className={className}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   )
 }
 
-type Tone = 'paper' | 'white' | 'ink' | 'navy'
+type Tone = 'paper' | 'white' | 'blue' | 'ink'
 const toneClass: Record<Tone, string> = {
   paper: 'bg-paper text-ink',
   white: 'bg-white text-ink',
+  blue: 'bg-blue text-white',
   ink: 'bg-ink text-white',
-  navy: 'bg-navy text-white',
 }
 
-export function Section({
-  id,
-  tone = 'paper',
-  children,
-  className = '',
-  label,
-}: {
-  id?: string
-  tone?: Tone
-  children: ReactNode
-  className?: string
-  label?: string
-}) {
+export function Section({ id, tone = 'paper', children, className = '', label }: { id?: string; tone?: Tone; children: ReactNode; className?: string; label?: string }) {
   return (
-    <section id={id} aria-label={label} className={`relative py-20 sm:py-28 ${toneClass[tone]} ${className}`}>
+    <section id={id} aria-label={label} className={`relative py-20 sm:py-24 ${toneClass[tone]} ${className}`}>
       <div className="page">{children}</div>
     </section>
   )
 }
 
-export function Chapter({ no, title, dark = false }: { no: string; title: string; dark?: boolean }) {
+/** Hoofdstuklabel: nummer en titel, zonder streep. */
+export function Kicker({ no, children, light = false }: { no?: string; children: ReactNode; light?: boolean }) {
   return (
-    <div className={`mb-10 flex items-center gap-4 ${dark ? 'text-white/70' : 'text-mute'}`}>
-      <span className={`font-display text-2xl leading-none ${dark ? 'text-lilac' : 'text-blue'}`}>{no}</span>
-      <span className="h-px w-10 bg-current opacity-40" />
-      <span className="eyebrow">{title}</span>
-    </div>
+    <p className={`mb-5 text-sm font-semibold ${light ? 'text-sun' : 'text-blue'}`}>
+      {no && <span className="mr-2 opacity-70">{no}</span>}
+      {children}
+    </p>
   )
 }
 
-export function Note({ children, dark = false, className = '' }: { children: ReactNode; dark?: boolean; className?: string }) {
+export function Note({ children, light = false, className = '' }: { children: ReactNode; light?: boolean; className?: string }) {
   return (
-    <p
-      className={`flex gap-2.5 border-l-2 pl-3 text-[13px] leading-relaxed ${
-        dark ? 'border-lilac text-white/70' : 'border-blue text-mute'
-      } ${className}`}
-    >
-      <Info aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+    <p className={`flex gap-2 text-[13px] leading-relaxed ${light ? 'text-white/70' : 'text-mute'} ${className}`}>
+      <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{children}</span>
     </p>
   )
 }
 
-export function ConceptTag({ children = 'Advertentieconcept' }: { children?: ReactNode }) {
-  return (
-    <span className="inline-flex items-center bg-zest px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-coal">
-      {children}
-    </span>
-  )
-}
-
-export function BudgetSwitch({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
+export function BudgetSwitch({ light = false, className = '' }: { light?: boolean; className?: string }) {
   const { budget, setBudget } = useProposal()
   return (
-    <div
-      role="radiogroup"
-      aria-label="Kies advertentiebudget"
-      className={`no-print inline-flex border ${dark ? 'border-white/25' : 'border-ink/15'} p-1 ${className}`}
-    >
+    <div role="radiogroup" aria-label="Kies advertentiebudget" className={`no-print inline-flex rounded-full p-1 ${light ? 'bg-white/15' : 'bg-white shadow-sm'} ${className}`}>
       {budgetOrder.map((id: BudgetId) => {
         const active = budget === id
         return (
@@ -97,12 +69,12 @@ export function BudgetSwitch({ dark = false, className = '' }: { dark?: boolean;
             role="radio"
             aria-checked={active}
             onClick={() => setBudget(id)}
-            className={`px-4 py-2 text-sm font-semibold transition-colors ${
-              active ? (dark ? 'bg-white text-ink' : 'bg-ink text-white') : dark ? 'text-white/70 hover:text-white' : 'text-mute hover:text-ink'
+            className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+              active ? 'bg-blue text-white' : light ? 'text-white/80 hover:text-white' : 'text-mute hover:text-ink'
             }`}
           >
             {budgets[id].name}
-            <span className="ml-2 font-normal opacity-70">{fmtEur(adBudget(id))}</span>
+            <span className="ml-1.5 opacity-75">{fmtEur(adBudget(id))}</span>
           </button>
         )
       })}
@@ -110,31 +82,6 @@ export function BudgetSwitch({ dark = false, className = '' }: { dark?: boolean;
   )
 }
 
-export function Expand({ title, children, dark = false }: { title: string; children: ReactNode; dark?: boolean }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className={`border-t ${dark ? 'border-white/15' : 'border-line'}`}>
-      <button
-        className="no-print flex w-full items-center justify-between py-3 text-left text-sm font-semibold"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        {title}
-        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
-      </button>
-      <p className="print-only py-2 text-sm font-semibold">{title}</p>
-      <div className={`${open ? 'block' : 'hidden'} print:block pb-4 text-sm leading-relaxed ${dark ? 'text-white/75' : 'text-mute'}`}>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-export function Stat({ value, label, dark = false }: { value: ReactNode; label: string; dark?: boolean }) {
-  return (
-    <div>
-      <div className={`num font-display text-4xl sm:text-5xl leading-none ${dark ? 'text-white' : 'text-ink'}`}>{value}</div>
-      <div className={`mt-2 text-xs uppercase tracking-[0.14em] ${dark ? 'text-white/60' : 'text-mute'}`}>{label}</div>
-    </div>
-  )
+export function Fictive({ children = 'Voorbeeld met fictieve cijfers' }: { children?: ReactNode }) {
+  return <span className="inline-flex rounded-full bg-sun px-3 py-1 text-xs font-semibold text-ink">{children}</span>
 }
