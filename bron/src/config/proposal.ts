@@ -207,15 +207,6 @@ export const japieo = {
   priceNote: 'Prijs in overleg, los van dit voorstel',
 }
 
-/**
- * De nieuwe leasetest op circummobilitylease.nl: de centrale actie van de campagne.
- * Vul name en url in zodra de test live staat; tot die tijd wordt een neutrale omschrijving gebruikt.
- */
-export const leaseTest = {
-  name: null as string | null,
-  url: null as string | null,
-  label: 'de nieuwe leasetest',
-}
 
 /** SEO/GEO-blogpakketten van Studio JAPI (via JAPIEO). Per 28 dagen, exclusief btw. Niet meegeteld in de investering. */
 export const blogPackages = [

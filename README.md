@@ -58,7 +58,6 @@ Alle berekeningen staan in `bron/src/lib/calc.ts`. Wijzig je een bedrag in de co
 | Contactgegevens Studio JAPI | `studioJapi` |
 | SEO/GEO-blogpakketten (los van de investering) | `blogPackages`, `recommendedBlogPackage` |
 | Vergelijking met Hey Marketing | `competitor` |
-| Naam en link van de leasetest | `leaseTest` |
 
 **Interne uurberekeningen, kostprijzen en uurtarieven horen niet in deze repository.** Deze zijn afzonderlijk aan Studio JAPI geleverd.
 
