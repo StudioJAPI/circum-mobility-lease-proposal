@@ -103,7 +103,7 @@ export function WhyJapi() {
       <div className="grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <figure className="relative">
-            <img src="/img/jasper-en-pim.jpg" alt="Jasper van Rooij en Pim van Workum, oprichters van Studio JAPI" className="aspect-[4/5] w-full object-cover" loading="lazy" width={1120} height={1400} />
+            <img src={`${import.meta.env.BASE_URL}img/jasper-en-pim.jpg`} alt="Jasper van Rooij en Pim van Workum, oprichters van Studio JAPI" className="aspect-[4/5] w-full object-cover" loading="lazy" width={1120} height={1400} />
             <figcaption className="mt-3 text-sm text-mute">Jasper van Rooij en Pim van Workum, oprichters van Studio JAPI</figcaption>
           </figure>
         </Reveal>

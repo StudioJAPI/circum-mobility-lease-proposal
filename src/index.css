@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: 'BlackMango';
-  src: url('/fonts/BlackMango.ttf') format('truetype');
+  src: url('./assets/fonts/BlackMango.ttf') format('truetype');
   font-weight: 400 900;
   font-display: swap;
 }

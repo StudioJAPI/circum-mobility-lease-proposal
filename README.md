@@ -60,12 +60,25 @@ Alle berekeningen staan in `src/lib/calc.ts`. Wijzig je een bedrag in de config,
 
 ## Toekomstige aanpassingen
 
-- **Logo Circum:** plaats het officiële logo als `public/brand/circum-logo.png` (en een witte variant als `public/brand/circum-logo-wit.png`). Zolang die ontbreken, toont de site een neutrale woordweergave van de bedrijfsnaam.
+- **Logo Circum:** plaats het officiële logo als `public/brand/circum-logo.png` (en een witte variant als `public/brand/circum-logo-wit.png`). Zet daarna `logoAvailable: true` in `src/config/proposal.ts`. Zolang dat niet zo is, toont de site een neutrale woordweergave van de bedrijfsnaam.
 - **Huisstijlkleuren Circum:** de exacte HEX-codes konden niet worden vastgesteld (zie `docs/HUISSTIJL.md`). Pas `blue`, `ink` en `navy` aan in `tailwind.config.js` zodra de officiële waarden bekend zijn.
 - **Fotografie:** de beeldcomposities zijn lijnillustraties (`src/components/Scenes.tsx`). Vervang ze door professionele fotografie of eigen beeldmateriaal van Circum.
 - **Teksten:** iedere sectie staat in `src/sections/`.
 
-## Deployment (Cloudflare Pages)
+## Publicatie via GitHub Pages
+
+De gebouwde site staat in de branch `gh-pages`. In GitHub: Settings → Pages → Source: **Deploy from a branch**, branch **gh-pages**, map **/ (root)**.
+
+Na een wijziging opnieuw publiceren:
+
+```bash
+npm run build
+npx gh-pages -d dist --dotfiles   # of handmatig de inhoud van dist/ naar de branch gh-pages pushen
+```
+
+Let op: de branch `main` bevat de broncode. Wordt GitHub Pages op `main` gezet, dan verschijnt een wit scherm, omdat de broncode eerst gebouwd moet worden. Een GitHub Pages-site is openbaar voor iedereen met de link, ook bij een private repository.
+
+## Deployment (Cloudflare Pages, optioneel)
 
 1. Maak in Cloudflare een nieuw, afzonderlijk Pages-project `circum-mobility-lease-proposal` en koppel uitsluitend deze repository.
 2. Build-instellingen: framework preset **Vite**, build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION=22`.

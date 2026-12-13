@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { client } from '../config/proposal'
 
 export function JapiLogo({ className = 'h-9 w-auto' }: { className?: string }) {
-  return <img src="/brand/studio-japi-logo.png" alt="Studio JAPI" className={className} width={500} height={500} />
+  return <img src={`${import.meta.env.BASE_URL}brand/studio-japi-logo.png`} alt="Studio JAPI" className={className} width={500} height={500} />
 }
 
 /**
@@ -11,11 +12,11 @@ export function JapiLogo({ className = 'h-9 w-auto' }: { className?: string }) {
  * een neutrale woordweergave van de bedrijfsnaam getoond (geen nagemaakt logo).
  */
 export function CircumLogo({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState(!client.logoAvailable)
   if (!failed) {
     return (
       <img
-        src={dark ? '/brand/circum-logo-wit.png' : '/brand/circum-logo.png'}
+        src={`${import.meta.env.BASE_URL}brand/${dark ? 'circum-logo-wit.png' : 'circum-logo.png'}`}
         alt="Circum Mobility Lease"
         className={`h-7 w-auto ${className}`}
         onError={() => setFailed(true)}

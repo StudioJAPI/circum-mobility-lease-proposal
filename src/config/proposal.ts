@@ -190,6 +190,8 @@ export const studioJapi = {
 
 export const client = {
   name: 'Circum Mobility Lease',
+  /** Zet op true zodra public/brand/circum-logo.png en circum-logo-wit.png zijn toegevoegd. */
+  logoAvailable: false,
   shortName: 'Circum',
   website: 'https://circummobilitylease.nl/',
 }
