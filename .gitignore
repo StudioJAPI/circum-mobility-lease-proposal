@@ -1,6 +1,1 @@
 node_modules
-dist
-qa-output
-*.local
-.env*
-.DS_Store

@@ -17,6 +17,7 @@ Vertrouwelijke, interactieve proposal website waarin Studio JAPI haar marketingv
 ## Installatie en lokale ontwikkeling
 
 ```bash
+cd bron
 npm install
 npm run dev        # ontwikkelserver op http://localhost:5173
 ```
@@ -38,10 +39,10 @@ npm run qa         # Playwright: console-errors, overflow, kapotte afbeeldingen,
 Alle bedragen, budgetten, aannames en softwarekosten staan centraal in:
 
 ```
-src/config/proposal.ts
+bron/src/config/proposal.ts
 ```
 
-Alle berekeningen staan in `src/lib/calc.ts`. Wijzig je een bedrag in de config, dan werkt dit automatisch door in prijsoverzichten, budgetgrafieken, prognoses, calculators, het dashboard, de investeringsvergelijking, het persoonlijke overzicht, de mailto-tekst en de printversie. Draai daarna `npm run test`: de tests controleren de afgesproken eindbedragen (bijvoorbeeld Growth €4.023 / €3.323 / €10.669) en falen bewust als een bedrag afwijkt, zodat je de tests bewust bijwerkt.
+Alle berekeningen staan in `bron/src/lib/calc.ts`. Wijzig je een bedrag in de config, dan werkt dit automatisch door in prijsoverzichten, budgetgrafieken, prognoses, calculators, het dashboard, de investeringsvergelijking, het persoonlijke overzicht, de mailto-tekst en de printversie. Draai daarna `npm run test`: de tests controleren de afgesproken eindbedragen (bijvoorbeeld Growth €4.023 / €3.323 / €10.669) en falen bewust als een bedrag afwijkt, zodat je de tests bewust bijwerkt.
 
 | Wat | Waar |
 | --- | --- |
@@ -60,23 +61,27 @@ Alle berekeningen staan in `src/lib/calc.ts`. Wijzig je een bedrag in de config,
 
 ## Toekomstige aanpassingen
 
-- **Logo Circum:** plaats het officiële logo als `public/brand/circum-logo.png` (en een witte variant als `public/brand/circum-logo-wit.png`). Zet daarna `logoAvailable: true` in `src/config/proposal.ts`. Zolang dat niet zo is, toont de site een neutrale woordweergave van de bedrijfsnaam.
-- **Huisstijlkleuren Circum:** de exacte HEX-codes konden niet worden vastgesteld (zie `docs/HUISSTIJL.md`). Pas `blue`, `ink` en `navy` aan in `tailwind.config.js` zodra de officiële waarden bekend zijn.
-- **Fotografie:** de beeldcomposities zijn lijnillustraties (`src/components/Scenes.tsx`). Vervang ze door professionele fotografie of eigen beeldmateriaal van Circum.
-- **Teksten:** iedere sectie staat in `src/sections/`.
+- **Logo Circum:** plaats het officiële logo als `bron/public/brand/circum-logo.png` (en een witte variant als `bron/public/brand/circum-logo-wit.png`). Zet daarna `logoAvailable: true` in `bron/src/config/proposal.ts`. Zolang dat niet zo is, toont de site een neutrale woordweergave van de bedrijfsnaam.
+- **Huisstijlkleuren Circum:** de exacte HEX-codes konden niet worden vastgesteld (zie `bron/docs/HUISSTIJL.md`). Pas `blue`, `ink` en `navy` aan in `bron/tailwind.config.js` zodra de officiële waarden bekend zijn.
+- **Fotografie:** de beeldcomposities zijn lijnillustraties (`bron/src/components/Scenes.tsx`). Vervang ze door professionele fotografie of eigen beeldmateriaal van Circum.
+- **Teksten:** iedere sectie staat in `bron/src/sections/`.
 
-## Publicatie via GitHub Pages
+## Mappenstructuur en publicatie via GitHub Pages
 
-De gebouwde site staat in de branch `gh-pages`. In GitHub: Settings → Pages → Source: **Deploy from a branch**, branch **gh-pages**, map **/ (root)**.
+- **Root van de repository:** de gebouwde, werkende website (`index.html`, `assets/`, `brand/`, `img/`). GitHub Pages: Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+- **`bron/`:** de volledige broncode. Alle commando’s hieronder voer je uit in `bron/`.
 
 Na een wijziging opnieuw publiceren:
 
 ```bash
-npm run build
-npx gh-pages -d dist --dotfiles   # of handmatig de inhoud van dist/ naar de branch gh-pages pushen
+cd bron
+npm install
+npm run publish   # bouwt de site en zet de bestanden in de root
+cd ..
+git add -A && git commit -m "Voorstel bijgewerkt" && git push
 ```
 
-Let op: de branch `main` bevat de broncode. Wordt GitHub Pages op `main` gezet, dan verschijnt een wit scherm, omdat de broncode eerst gebouwd moet worden. Een GitHub Pages-site is openbaar voor iedereen met de link, ook bij een private repository.
+Een GitHub Pages-site is openbaar voor iedereen met de link, ook bij een private repository. Zoekmachines worden geweerd via `noindex`.
 
 ## Deployment (Cloudflare Pages, optioneel)
 
@@ -96,5 +101,5 @@ Let op: de branch `main` bevat de broncode. Wordt GitHub Pages op `main` gezet, 
 
 ## Documentatie
 
-- `docs/HUISSTIJL.md` – vastgestelde huisstijlkenmerken en wat niet kon worden vastgesteld
-- `docs/BRONNEN.md` – bronnen van gebruikte bedrijfsinformatie
+- `bron/docs/HUISSTIJL.md` – vastgestelde huisstijlkenmerken en wat niet kon worden vastgesteld
+- `bron/docs/BRONNEN.md` – bronnen van gebruikte bedrijfsinformatie
