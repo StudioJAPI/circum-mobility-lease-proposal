@@ -1,0 +1,147 @@
+import { describe, expect, it } from 'vitest'
+import {
+  adBudget,
+  fmtClickRange,
+  impressionsOverMonths,
+  baseSoftwareTotal,
+  calculate,
+  clicksAtCpc,
+  investmentSummary,
+  managementTotal,
+  roundTo,
+  scenarioResults,
+  setupTotal,
+  softwareTotal,
+  totalClicks,
+  totalImpressions,
+  type Extensions,
+} from './calc'
+import { budgets, calculatorDefaults, channelOrder } from '../config/proposal'
+
+const none: Extensions = { video: 'none', leadinfo: false, extensionsStartMonth: 1 }
+
+describe('basisprijzen', () => {
+  it('eenmalige opstart is €1.995', () => expect(setupTotal()).toBe(1995))
+  it('maandelijkse dienstverlening is €1.295', () => expect(managementTotal()).toBe(1295))
+  it('basissoftware is circa €28', () => expect(baseSoftwareTotal()).toBe(28))
+  it('software inclusief Leadinfo is circa €97', () => expect(softwareTotal({ leadinfo: true })).toBe(97))
+})
+
+describe('budgetverdeling', () => {
+  it('Growth telt op tot €2.000', () => expect(adBudget('growth')).toBe(2000))
+  it('Accelerate telt op tot €3.000', () => expect(adBudget('accelerate')).toBe(3000))
+  it('verdeling klopt per kanaal', () => {
+    expect(budgets.growth.allocation).toEqual({ meta: 800, linkedin: 650, google: 350, retargeting: 200 })
+    expect(budgets.accelerate.allocation).toEqual({ meta: 1200, linkedin: 1000, google: 500, retargeting: 300 })
+    expect(channelOrder).toHaveLength(4)
+  })
+})
+
+describe('totale investering', () => {
+  it('Growth: 4.023 / 3.323 / 10.669', () => {
+    const s = investmentSummary('growth', none)
+    expect(s.month1).toBe(4023)
+    expect(s.regular).toBe(3323)
+    expect(s.period).toBe(10669)
+  })
+  it('Accelerate: 5.023 / 4.323 / 13.669', () => {
+    const s = investmentSummary('accelerate', none)
+    expect(s.month1).toBe(5023)
+    expect(s.regular).toBe(4323)
+    expect(s.period).toBe(13669)
+  })
+  it('vier video’s vanaf maand 1 voegt €600 per maand toe', () => {
+    const s = investmentSummary('growth', { ...none, video: 'video4' })
+    expect(s.month1).toBe(4623)
+    expect(s.regular).toBe(3923)
+    expect(s.period).toBe(10669 + 1800)
+  })
+  it('acht video’s vanaf maand 2 voegt €900 toe in maand 2 en 3', () => {
+    const s = investmentSummary('accelerate', { ...none, video: 'video8', extensionsStartMonth: 2 })
+    expect(s.month1).toBe(5023)
+    expect(s.regular).toBe(5223)
+    expect(s.period).toBe(13669 + 1800)
+  })
+  it('Leadinfo voegt €69 per maand toe', () => {
+    const s = investmentSummary('growth', { ...none, leadinfo: true })
+    expect(s.month1).toBe(4092)
+    expect(s.regular).toBe(3392)
+    expect(s.period).toBe(10669 + 207)
+  })
+  it('videopakketten zijn exclusief: één video-optie tegelijk', () => {
+    const s = investmentSummary('growth', { ...none, video: 'video8' })
+    expect(s.regular - 3323).toBe(900)
+  })
+})
+
+describe('zichtbaarheid en klikken', () => {
+  it('maandelijkse vertoningen afgerond', () => {
+    const g = totalImpressions('growth')
+    const a = totalImpressions('accelerate')
+    expect(roundTo(g.min, 1000)).toBe(59000)
+    expect(roundTo(g.max, 1000)).toBe(119000)
+    expect(roundTo(a.min, 1000)).toBe(89000)
+    expect(roundTo(a.max, 1000)).toBe(179000)
+  })
+  it('maandelijkse klikken afgerond', () => {
+    const g = totalClicks('growth')
+    const a = totalClicks('accelerate')
+    expect(roundTo(g.min, 10)).toBe(590)
+    expect(Math.round(g.max)).toBe(1475)
+    expect(roundTo(a.min, 10)).toBe(880)
+    expect(roundTo(a.max, 10)).toBe(2210)
+  })
+  it('klikken bij gemiddelde klikprijs', () => {
+    expect(clicksAtCpc('growth', 2)).toBe(1000)
+    expect(clicksAtCpc('growth', 0)).toBe(0)
+  })
+})
+
+describe('leadscenario’s', () => {
+  it('Growth 6 / 20 / 44 en Accelerate 9 / 30 / 66', () => {
+    expect(scenarioResults('growth').map((s) => s.roundedLeads)).toEqual([6, 20, 44])
+    expect(scenarioResults('accelerate').map((s) => s.roundedLeads)).toEqual([9, 30, 66])
+  })
+  it('advertentiekosten per aanvraag middenscenario = €100', () => {
+    expect(scenarioResults('growth')[1].adCostPerLead).toBe(100)
+    expect(scenarioResults('accelerate')[1].adCostPerLead).toBe(100)
+  })
+})
+
+describe('rendementscalculator', () => {
+  const base = { budget: 'growth' as const, ...calculatorDefaults, extensions: none }
+  it('standaardaannames Growth', () => {
+    const r = calculate(base)
+    expect(r.clicks).toBe(1000)
+    expect(r.leads).toBeCloseTo(20)
+    expect(r.qualified).toBeCloseTo(12)
+    expect(r.contracts).toBeCloseTo(3.9996)
+    expect(r.totalInvestment).toBe(3323)
+    expect(r.marginTotal).toBeCloseTo(3999.6)
+    expect(r.contribution).toBeCloseTo(676.6)
+    expect(r.adCostPerLead).toBeCloseTo(100)
+  })
+  it('uitbreidingen werken door in totale investering', () => {
+    const r = calculate({ ...base, extensions: { video: 'video4', leadinfo: true, extensionsStartMonth: 1 } })
+    expect(r.totalInvestment).toBe(3323 + 600 + 69)
+  })
+  it('geen deling door nul en geen ongeldige invoer', () => {
+    const r = calculate({ ...base, cpc: 0, clickToLead: Number.NaN, qualifiedRate: -1, closeRate: 5 })
+    expect(r.clicks).toBe(0)
+    expect(r.contracts).toBe(0)
+    expect(r.costPerContract).toBeNull()
+    expect(r.breakEvenMargin).toBeNull()
+    expect(Number.isFinite(r.contribution)).toBe(true)
+  })
+})
+
+describe('presentatie bandbreedtes', () => {
+  it('klikken 590–1.475 en 880–2.210', () => {
+    expect(fmtClickRange(totalClicks('growth')).replace(/\s/g, '')).toBe('590–1.475')
+    expect(fmtClickRange(totalClicks('accelerate')).replace(/\s/g, '')).toBe('880–2.210')
+  })
+  it('drie maanden vertoningen 177.000–357.000 en 267.000–537.000', () => {
+    expect(impressionsOverMonths(totalImpressions('growth'), 3)).toEqual({ min: 177000, max: 357000 })
+    expect(impressionsOverMonths(totalImpressions('accelerate'), 3)).toEqual({ min: 267000, max: 537000 })
+  })
+})
