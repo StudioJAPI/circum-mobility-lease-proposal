@@ -1,7 +1,7 @@
 import { Check, Mail, Phone, Printer, Star } from 'lucide-react'
 import { CircumLogo, JapiLogo } from '../components/Logos'
 import { Kicker, Note, Section } from '../components/ui'
-import { blogPackageIncludes, blogPackagePeriodDays, blogPackages, budgets, competitor, recommendedBlogPackage, studioJapi, videoOptions } from '../config/proposal'
+import { blogPackageIncludes, blogPackagePeriodDays, blogPackages, budgets, competitor, recommendedBlogPackage, studioJapi } from '../config/proposal'
 import { adBudget, competitorSummary, fmtEur, investmentSummary, japiComparable, managementTotal, setupTotal } from '../lib/calc'
 import { useProposal } from '../state'
 
