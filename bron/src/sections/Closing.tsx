@@ -1,7 +1,7 @@
 import { Check, Mail, Phone, Printer, Star } from 'lucide-react'
 import { CircumLogo, JapiLogo } from '../components/Logos'
 import { Kicker, Note, Section } from '../components/ui'
-import { blogPackageIncludes, blogPackagePeriodDays, blogPackages, budgets, client, competitor, initialPeriodMonths, leadinfo, recommendedBlogPackage, studioJapi, videoOptions } from '../config/proposal'
+import { blogPackageIncludes, blogPackagePeriodDays, blogPackages, budgets, competitor, recommendedBlogPackage, studioJapi, videoOptions } from '../config/proposal'
 import { adBudget, competitorSummary, fmtEur, investmentSummary, japiComparable, managementTotal, setupTotal } from '../lib/calc'
 import { useProposal } from '../state'
 
@@ -227,23 +227,6 @@ export function Team() {
 export function Cta() {
   const { budget, ext } = useProposal()
   const s = investmentSummary(budget, ext)
-  const lines = [
-    'Hallo Pim en Jasper,',
-    '',
-    `Graag bespreken we het marketingvoorstel voor ${client.name}.`,
-    '',
-    `Gekozen budget: ${budgets[budget].name}`,
-    `Video: ${ext.video === 'none' ? 'geen' : videoOptions[ext.video].label}`,
-    `Leadinfo: ${ext.leadinfo ? `ja (vanaf ${fmtEur(leadinfo.amount)} per maand)` : 'nee'}`,
-    '',
-    `Eerste maand: ${fmtEur(s.month1)}`,
-    `Daarna per maand: ${fmtEur(s.regular)}`,
-    `Eerste ${initialPeriodMonths} maanden: ${fmtEur(s.period)}`,
-    '(exclusief btw)',
-    '',
-    'Met vriendelijke groet,',
-  ]
-  const mailto = `mailto:${studioJapi.email}?subject=${encodeURIComponent(`Marketingvoorstel ${client.name}`)}&body=${encodeURIComponent(lines.join('\n'))}`
   return (
     <section id="contact" className="bg-blue py-24 text-white" aria-label="Volgende stap">
       <div className="page">
@@ -252,8 +235,7 @@ export function Cta() {
             <h2 className="h-display">Zullen we <span className="swoosh">beginnen?</span></h2>
             <p className="mt-6 max-w-xl text-lg text-white/90">Kies een budget, dan plannen we de kick-off. Binnen een maand staan de eerste campagnes voor de leasetest live.</p>
             <div className="no-print mt-9 flex flex-wrap gap-3">
-              <a href={mailto} className="btn-light"><Mail className="h-4 w-4" /> Bespreek het voorstel</a>
-              <button onClick={() => window.print()} className="btn-outline hover:bg-white hover:text-blue"><Printer className="h-4 w-4" /> Download als PDF</button>
+              <button onClick={() => window.print()} className="btn-light"><Printer className="h-4 w-4" /> Download als PDF</button>
             </div>
           </div>
           <div className="lg:col-span-5">
