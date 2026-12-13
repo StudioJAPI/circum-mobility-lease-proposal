@@ -6,14 +6,13 @@ import { competitor } from '../config/proposal'
 
 const items = [
   { id: 'doel', label: 'Doel' },
-  { id: 'doelgroep', label: 'Doelgroep' },
   { id: 'campagne', label: 'Campagne' },
   { id: 'kanalen', label: 'Kanalen' },
   { id: 'meten', label: 'Meten' },
   { id: 'resultaat', label: 'Resultaat' },
   { id: 'investering', label: 'Investering' },
-  { id: 'seo-geo', label: 'SEO & GEO' },
   ...(competitor.enabled ? [{ id: 'vergelijking', label: 'Vergelijking' }] : []),
+  { id: 'seo-geo', label: 'SEO & GEO' },
 ]
 
 export function Nav() {

@@ -158,3 +158,25 @@ describe('SEO/GEO-blogpakketten', () => {
     expect(investmentSummary('growth').month1).toBe(4023)
   })
 })
+
+import { competitorSummary, japiComparable } from './calc'
+describe('vergelijking Hey Marketing', () => {
+  it('bedragen uit hun voorstel', () => {
+    const h = competitorSummary()
+    expect(h.setup).toBe(2420)
+    expect(h.management).toBe(1760)
+    expect(h.month1).toBe(5420)
+    expect(h.regular).toBe(4760)
+    expect(h.period).toBe(14940)
+    expect(h.fees).toBe(5940)
+  })
+  it('Studio JAPI bij hetzelfde budget van € 3.000, zonder software', () => {
+    const j = japiComparable(3000)
+    expect(j.month1).toBe(4995)
+    expect(j.regular).toBe(4295)
+    expect(j.period).toBe(13585)
+    expect(j.fees).toBe(4585)
+    expect(competitorSummary().period - j.period).toBe(1355)
+    expect((competitorSummary().management - j.management) * 12).toBe(5580)
+  })
+})

@@ -2,36 +2,105 @@ import { Check, Mail, Phone, Printer, Star } from 'lucide-react'
 import { CircumLogo, JapiLogo } from '../components/Logos'
 import { Kicker, Note, Section } from '../components/ui'
 import { blogPackageIncludes, blogPackagePeriodDays, blogPackages, budgets, client, competitor, initialPeriodMonths, leadinfo, recommendedBlogPackage, studioJapi, videoOptions } from '../config/proposal'
-import { fmtEur, investmentSummary } from '../lib/calc'
+import { competitorSummary, fmtEur, investmentSummary, japiComparable } from '../lib/calc'
 import { useProposal } from '../state'
 
 export function Comparison() {
-  if (!competitor.enabled || competitor.rows.length === 0) return null
+  if (!competitor.enabled) return null
+  const h = competitorSummary()
+  const j = japiComparable(competitor.adBudget)
+  const year = (x: { setup: number; management: number }) => x.setup + x.management * 11
+  const stats: [string, string][] = [
+    [fmtEur(h.management - j.management), 'lager beheer, elke maand'],
+    [fmtEur(h.setup - j.setup), 'lagere opstartkosten'],
+    [fmtEur(h.period - j.period), 'voordeliger in de eerste drie maanden'],
+    [fmtEur(year(h) - year(j)), 'minder bureaukosten in het eerste jaar'],
+  ]
+  const costRows: [string, (x: typeof h) => string][] = [
+    ['Eenmalige opstart', (x) => fmtEur(x.setup)],
+    ['Beheer per maand, vanaf maand 2', (x) => fmtEur(x.management)],
+    ['Advertentiebudget per maand', (x) => fmtEur(x.ads)],
+    ['Eerste maand', (x) => fmtEur(x.month1)],
+    ['Daarna per maand', (x) => fmtEur(x.regular)],
+    ['Eerste drie maanden', (x) => fmtEur(x.period)],
+  ]
+  const scope: [string, string, string][] = [
+    ['Advertentiekanalen', 'Meta, LinkedIn, Google Search en retargeting', competitor.channels],
+    ['Gevonden worden bij een actieve zoekvraag', 'Ja, met Google Search-campagnes naar de leasetest', 'Nee, geen Google-campagnes'],
+    ['Advertentiebudget', 'Zelf kiezen: € 2.000 of € 3.000', `Vast ${fmtEur(competitor.adBudget)}`],
+    ['Tracking', 'GTM, GA4, Complianz met Consent Mode V2, Meta en LinkedIn Conversions API, Google Ads, TAGGRS en CRM-koppeling', competitor.tracking],
+    ['Leadinfo', 'Optioneel, vanaf € 69 per maand', 'Opgenomen in de inrichting'],
+    ['SEO, GEO en video', 'Optioneel, met vaste pakketprijzen', competitor.extras],
+  ]
   return (
     <Section id="vergelijking" tone="white" label={`Vergelijking met ${competitor.name}`}>
       <Kicker no="11">Vergelijking</Kicker>
-      <h2 className="h2 max-w-3xl">Studio JAPI naast {competitor.name}.</h2>
-      <div className="mt-10 overflow-x-auto rounded-xl2 bg-paper p-2">
-        <table className="w-full min-w-[640px] text-[15px]">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <h2 className="h2 lg:col-span-7">Meer kanalen. <span className="swoosh">Lagere kosten.</span></h2>
+        <p className="lead lg:col-span-5">Naast elkaar bij hetzelfde advertentiebudget van {fmtEur(competitor.adBudget)} per maand: het voorstel van {competitor.name} en dat van Studio JAPI.</p>
+      </div>
+
+      <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {stats.map(([v, l], i) => (
+          <div key={l} className={`rounded-xl2 p-6 ${i === 3 ? 'bg-sun text-ink' : 'bg-blue text-white'}`}>
+            <p className="num text-3xl font-medium sm:text-4xl">{v}</p>
+            <p className={`mt-1 text-sm ${i === 3 ? 'text-ink/75' : 'text-white/85'}`}>{l}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        {[
+          { name: competitor.name, x: h, us: false },
+          { name: 'Studio JAPI', x: j, us: true },
+        ].map((c) => (
+          <div key={c.name} className={`avoid-break rounded-xl2 p-7 ${c.us ? 'bg-ink text-white' : 'bg-paper'}`}>
+            <div className="flex items-center justify-between">
+              <p className="text-xl font-medium">{c.name}</p>
+              {c.us && <span className="rounded-full bg-sun px-3 py-1 text-xs font-semibold text-ink">Voordeliger</span>}
+            </div>
+            <dl className="mt-5">
+              {costRows.map(([l, f], k) => (
+                <div key={l} className={`flex justify-between py-2.5 ${k === 3 ? (c.us ? 'border-t border-white/20' : 'border-t border-line') : ''} ${k === 5 ? 'text-lg font-semibold' : ''}`}>
+                  <dt className={c.us ? 'text-white/75' : 'text-mute'}>{l}</dt>
+                  <dd className="num">{f(c.x)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-10 overflow-x-auto">
+        <table className="w-full min-w-[680px] text-[15px]">
           <thead>
-            <tr>
-              <th className="p-4 text-left text-sm font-semibold text-mute">Onderdeel</th>
-              <th className="rounded-t-xl2 bg-blue p-4 text-left text-white">Studio JAPI</th>
-              <th className="p-4 text-left">{competitor.name}</th>
+            <tr className="text-left text-sm">
+              <th className="w-1/4 py-3 pr-4 font-semibold text-mute">Wat zit erin</th>
+              <th className="py-3 pr-4 font-semibold text-blue">Studio JAPI</th>
+              <th className="py-3 font-semibold text-mute">{competitor.name}</th>
             </tr>
           </thead>
           <tbody>
-            {competitor.rows.map((r, i) => (
-              <tr key={r.label} className="border-t border-line">
-                <td className="p-4 font-medium">{r.label}</td>
-                <td className={`bg-blue p-4 text-white ${i === competitor.rows.length - 1 ? 'rounded-b-xl2' : ''}`}>{r.japi}</td>
-                <td className="p-4 text-ink/75">{r.competitor}</td>
+            {scope.map(([l, a, b]) => (
+              <tr key={l} className="border-t border-line align-top">
+                <td className="py-4 pr-4 font-medium">{l}</td>
+                <td className="py-4 pr-4"><span className="flex gap-2"><Check className="mt-0.5 h-5 w-5 shrink-0 text-blue" aria-hidden />{a}</span></td>
+                <td className="py-4 text-ink/70">{b}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <Note className="mt-4">Gebaseerd op het voorstel van {competitor.name} zoals aan Circum gepresenteerd.</Note>
+
+      <div className="mt-8 rounded-xl2 bg-blue-soft p-6">
+        <p className="font-semibold">Kort gezegd</p>
+        <p className="mt-2 text-ink/80">
+          Bij hetzelfde advertentiebudget krijgt Circum bij Studio JAPI een extra kanaal (Google Search), uitgebreidere meting en een lager tarief. Wilt u kleiner beginnen, dan kan dat met Growth ({fmtEur(2000)} advertentiebudget), met exact dezelfde dienstverlening.
+        </p>
+      </div>
+      <Note className="mt-4">
+        Bron: {competitor.source}. Beide zonder externe software, omdat {competitor.name} daarvoor geen bedragen noemt. Alle bedragen exclusief btw.
+      </Note>
     </Section>
   )
 }
@@ -122,16 +191,13 @@ export function Team() {
   const why = ['Korte lijnen: u spreekt direct met de makers', 'Creatief én technisch sterk', 'Transparant over cijfers', 'Uw accounts en data blijven van u']
   return (
     <Section tone="white" label="Samenwerking">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <Kicker no={competitor.enabled ? '13' : '12'}>Samenwerking</Kicker>
-          <h2 className="h2">Korte lijnen, duidelijke afspraken.</h2>
-          <figure className="mt-8">
-            <img src={`${import.meta.env.BASE_URL}img/jasper-en-pim.jpg`} alt="Jasper van Rooij en Pim van Workum van Studio JAPI" className="aspect-[4/3] w-full rounded-xl2 object-cover object-top" loading="lazy" width={1120} height={1400} />
-            <figcaption className="mt-3 text-sm text-mute">Jasper en Pim, uw vaste aanspreekpunten bij Studio JAPI.</figcaption>
-          </figure>
-        </div>
-        <div className="space-y-4 lg:col-span-7 lg:pt-12">
+      <Kicker no={competitor.enabled ? '13' : '12'}>Samenwerking</Kicker>
+      <h2 className="h2 max-w-3xl">Korte lijnen, duidelijke afspraken.</h2>
+      <div className="mt-10 grid gap-4 lg:grid-cols-12">
+        <figure className="relative min-h-[320px] overflow-hidden rounded-xl2 lg:col-span-5">
+          <img src={`${import.meta.env.BASE_URL}img/jasper-en-pim.jpg`} alt="Jasper van Rooij en Pim van Workum van Studio JAPI" className="absolute inset-0 h-full w-full object-cover object-[50%_35%]" loading="lazy" width={1120} height={1400} />
+        </figure>
+        <div className="flex flex-col gap-4 lg:col-span-7">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl2 bg-blue p-7 text-white">
               <p className="font-semibold">Wat wij doen</p>
@@ -144,12 +210,15 @@ export function Team() {
           </div>
           <div className="rounded-xl2 bg-paper p-7">
             <p className="font-semibold">Waarom Studio JAPI</p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {why.map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 h-5 w-5 shrink-0 text-blue" aria-hidden />{x}</li>)}
             </ul>
           </div>
-          <p className="text-sm text-mute">Is er maatwerk nodig aan het offerteformulier, de test of uw CRM, dan stemmen we dat vooraf af, eventueel met uw webdeveloper.</p>
         </div>
+      </div>
+      <div className="mt-4 flex flex-wrap justify-between gap-x-8 gap-y-2 text-sm text-mute">
+        <p>Jasper en Pim, uw vaste aanspreekpunten bij Studio JAPI.</p>
+        <p>Maatwerk aan het offerteformulier, de test of uw CRM stemmen we vooraf af, eventueel met uw webdeveloper.</p>
       </div>
     </Section>
   )

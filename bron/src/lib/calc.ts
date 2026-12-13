@@ -1,4 +1,5 @@
 import {
+  competitor,
   budgets,
   channelOrder,
   cpcAssumptions,
@@ -185,3 +186,34 @@ export const impressionsOverMonths = (r: { min: number; max: number }, months: n
   min: roundTo(r.min, 1000) * months,
   max: roundTo(r.max, 1000) * months,
 })
+
+/* ---------------- Vergelijking (zonder externe software, bij gelijk advertentiebudget) ---------------- */
+
+export function competitorSummary(months = initialPeriodMonths) {
+  const setup = sum(competitor.setup.map((i) => i.amount))
+  const management = sum(competitor.management.map((i) => i.amount))
+  const ads = competitor.adBudget
+  return {
+    setup,
+    management,
+    ads,
+    month1: setup + ads,
+    regular: management + ads,
+    period: setup + management * (months - 1) + ads * months,
+    fees: setup + management * (months - 1),
+  }
+}
+
+export function japiComparable(adBudgetAmount: number, months = initialPeriodMonths) {
+  const setup = setupTotal()
+  const management = managementTotal()
+  return {
+    setup,
+    management,
+    ads: adBudgetAmount,
+    month1: setup + adBudgetAmount,
+    regular: management + adBudgetAmount,
+    period: setup + management * (months - 1) + adBudgetAmount * months,
+    fees: setup + management * (months - 1),
+  }
+}

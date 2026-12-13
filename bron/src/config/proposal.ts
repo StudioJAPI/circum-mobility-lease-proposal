@@ -239,11 +239,26 @@ export const blogPackageIncludes = [
 ]
 
 /**
- * Vergelijking met het voorstel van Hey Marketing.
- * Vul uitsluitend gegevens in die in hun voorstel staan. Zolang enabled false is, wordt de vergelijking niet getoond.
+ * Vergelijking met het voorstel van Hey Marketing (Voorstel Online Marketing, versie 1.0, 30-10-2026).
+ * Alleen bedragen en onderdelen die letterlijk in hun voorstel staan. Exclusief btw.
+ * Hun voorstel noemt geen bedragen voor externe software; daarom vergelijken we beide zonder software.
  */
 export const competitor = {
-  enabled: false,
+  enabled: true,
   name: 'Hey Marketing',
-  rows: [] as { label: string; japi: string; competitor: string }[],
+  source: 'Voorstel Online Marketing van Hey Marketing, versie 1.0, 30 oktober 2026',
+  setup: [
+    { label: 'Data en tracking', amount: 660 },
+    { label: 'Meta Advertising', amount: 880 },
+    { label: 'LinkedIn Advertising', amount: 880 },
+  ],
+  management: [
+    { label: 'Meta Advertising', amount: 660 },
+    { label: 'LinkedIn Advertising', amount: 660 },
+    { label: 'Strategie en projectmanagement', amount: 440 },
+  ],
+  adBudget: 3000,
+  channels: 'Meta en LinkedIn, plus retargeting via Meta',
+  tracking: 'Google Tag Manager, cookiebanner, server-side tracking via Taggrs, Leadinfo en offline conversietracking',
+  extras: 'Niet opgenomen',
 }

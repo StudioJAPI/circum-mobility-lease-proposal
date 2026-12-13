@@ -56,7 +56,9 @@ Alle berekeningen staan in `bron/src/lib/calc.ts`. Wijzig je een bedrag in de co
 | Standaardwaarden calculator | `calculatorDefaults` |
 | Fictieve dashboarddata | `dashboardDemo` |
 | Contactgegevens Studio JAPI | `studioJapi` |
-| JAPIEO (SEO en GEO, prijs los van dit voorstel) | `japieo` |
+| SEO/GEO-blogpakketten (los van de investering) | `blogPackages`, `recommendedBlogPackage` |
+| Vergelijking met Hey Marketing | `competitor` |
+| Naam en link van de leasetest | `leaseTest` |
 
 **Interne uurberekeningen, kostprijzen en uurtarieven horen niet in deze repository.** Deze zijn afzonderlijk aan Studio JAPI geleverd.
 
