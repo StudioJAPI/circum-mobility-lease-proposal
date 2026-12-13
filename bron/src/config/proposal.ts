@@ -53,12 +53,12 @@ export const budgetOrder: BudgetId[] = ['growth', 'accelerate']
 
 /** Eenmalige opstart (inclusief eerste campagne-inrichting en eerste campagnebeheer). */
 export const setupItems = [
-  { label: 'Strategie en doelgroepanalyse', amount: 225 },
-  { label: 'Tracking en server-side inrichting', amount: 600 },
-  { label: 'Meta-campagne-inrichting', amount: 225 },
-  { label: 'LinkedIn-campagne-inrichting', amount: 225 },
+  { label: 'Strategie en doelgroepanalyse', amount: 300 },
+  { label: 'Tracking en server-side inrichting', amount: 450 },
+  { label: 'Meta-campagne-inrichting', amount: 275 },
+  { label: 'LinkedIn-campagne-inrichting', amount: 275 },
   { label: 'Google Search-campagne-inrichting', amount: 150 },
-  { label: 'Rapportageomgeving', amount: 225 },
+  { label: 'Rapportageomgeving', amount: 200 },
 ]
 
 /** Maandelijkse dienstverlening, gerekend vanaf maand 2. */
