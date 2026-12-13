@@ -1,0 +1,85 @@
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/dm-sans/400-italic.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'BlackMango';
+  src: url('/fonts/BlackMango.ttf') format('truetype');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --nav-h: 68px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: #a489fd; color: #0b1426; }
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em]; }
+  .h-display { @apply text-[2.6rem] leading-[0.98] sm:text-6xl lg:text-[5.4rem] font-semibold tracking-tightest; }
+  .h2 { @apply text-[2rem] leading-[1.04] sm:text-5xl lg:text-[3.6rem] font-semibold tracking-tightest; }
+  .h3 { @apply text-xl sm:text-2xl font-semibold tracking-tight leading-tight; }
+  .lead { @apply text-lg sm:text-xl leading-relaxed; }
+  .rule { @apply border-t border-current opacity-15; }
+  .btn { @apply inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2; }
+  .btn-primary { @apply btn bg-blue text-white hover:bg-blue-deep; }
+  .btn-light { @apply btn bg-white text-ink hover:bg-blue-soft; }
+  .btn-ghost { @apply btn border border-current hover:bg-white/10; }
+  .num { font-variant-numeric: tabular-nums; }
+  .chip { @apply inline-flex items-center gap-1.5 border border-current px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em]; }
+  .field { @apply w-full border border-line bg-white px-3 py-2 text-sm num focus:outline-none focus:border-blue; }
+  .tbl th { @apply text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-mute py-3 pr-4 border-b border-line; }
+  .tbl td { @apply py-3 pr-4 border-b border-line align-top; }
+}
+
+input[type="range"] { accent-color: #2453d6; }
+.grid > * { min-width: 0; }
+
+/* ------------------------------------------------------------------ */
+/* PRINT / PDF                                                         */
+/* ------------------------------------------------------------------ */
+@page { size: A4; margin: 14mm 12mm; }
+
+@media print {
+  html { scroll-behavior: auto; }
+  body { background: #fff !important; font-size: 10.5pt; }
+  .no-print, nav, .print-hide { display: none !important; }
+  .print-only { display: block !important; }
+  section { break-inside: auto; padding-top: 10mm !important; padding-bottom: 10mm !important; }
+  .avoid-break, figure, table, tr, .card { break-inside: avoid; page-break-inside: avoid; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  .print-break { break-before: page; page-break-before: always; }
+  .bg-ink, .bg-navy, .bg-coal { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .h-display { font-size: 34pt !important; }
+  .h2 { font-size: 24pt !important; }
+  details > *:not(summary) { display: block !important; }
+  .print-expand { max-height: none !important; overflow: visible !important; }
+  a[href^='http']::after { content: ''; }
+}
+.print-only { display: none; }
