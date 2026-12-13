@@ -206,3 +206,44 @@ export const japieo = {
   price: null as number | null,
   priceNote: 'Prijs in overleg, los van dit voorstel',
 }
+
+/**
+ * De nieuwe leasetest op circummobilitylease.nl: de centrale actie van de campagne.
+ * Vul name en url in zodra de test live staat; tot die tijd wordt een neutrale omschrijving gebruikt.
+ */
+export const leaseTest = {
+  name: null as string | null,
+  url: null as string | null,
+  label: 'de nieuwe leasetest',
+}
+
+/** SEO/GEO-blogpakketten van Studio JAPI (via JAPIEO). Per 28 dagen, exclusief btw. Niet meegeteld in de investering. */
+export const blogPackages = [
+  { id: 'start', name: 'Start', blogs: 4, price: 199 },
+  { id: 'grow', name: 'Grow', blogs: 8, price: 349 },
+  { id: 'boost', name: 'Boost', blogs: 12, price: 499 },
+  { id: 'pro', name: 'Pro', blogs: 16, price: 649 },
+  { id: 'lead', name: 'Lead', blogs: 20, price: 799 },
+] as const
+
+export const blogPackagePeriodDays = 28
+export const recommendedBlogPackage = 'grow'
+export const blogPackageIncludes = [
+  'Volledige SEO- en GEO-optimalisatie',
+  'Zoekwoordonderzoek',
+  'Contentstrategie',
+  'Q&A met uw experts',
+  'Automatische blogproductie',
+  'Publicatieplanning',
+  'Rapportages',
+]
+
+/**
+ * Vergelijking met het voorstel van Hey Marketing.
+ * Vul uitsluitend gegevens in die in hun voorstel staan. Zolang enabled false is, wordt de vergelijking niet getoond.
+ */
+export const competitor = {
+  enabled: false,
+  name: 'Hey Marketing',
+  rows: [] as { label: string; japi: string; competitor: string }[],
+}

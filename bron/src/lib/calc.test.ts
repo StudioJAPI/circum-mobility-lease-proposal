@@ -145,3 +145,16 @@ describe('presentatie bandbreedtes', () => {
     expect(impressionsOverMonths(totalImpressions('accelerate'), 3)).toEqual({ min: 267000, max: 537000 })
   })
 })
+
+import { blogPackages, recommendedBlogPackage } from '../config/proposal'
+describe('SEO/GEO-blogpakketten', () => {
+  it('vijf pakketten met de afgesproken prijzen en aantallen', () => {
+    expect(blogPackages.map((p) => [p.name, p.blogs, p.price])).toEqual([
+      ['Start', 4, 199], ['Grow', 8, 349], ['Boost', 12, 499], ['Pro', 16, 649], ['Lead', 20, 799],
+    ])
+    expect(blogPackages.some((p) => p.id === recommendedBlogPackage)).toBe(true)
+  })
+  it('blogpakketten tellen niet mee in de investering', () => {
+    expect(investmentSummary('growth').month1).toBe(4023)
+  })
+})

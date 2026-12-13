@@ -144,7 +144,7 @@ function Options() {
 export function Investment() {
   return (
     <Section id="investering" tone="paper" label="Investering">
-      <Kicker no="06">Investering</Kicker>
+      <Kicker no="10">Investering</Kicker>
       <div className="grid gap-6 lg:grid-cols-12">
         <h2 className="h2 lg:col-span-7">Twee budgetten. Precies dezelfde aanpak.</h2>
         <p className="lead lg:col-span-5">Ons werk en onze vergoeding zijn bij beide gelijk. U kiest alleen hoeveel u in advertenties wilt steken.</p>

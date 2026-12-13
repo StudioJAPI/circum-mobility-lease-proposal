@@ -70,7 +70,7 @@ export function BudgetSwitch({ light = false, className = '' }: { light?: boolea
             aria-checked={active}
             onClick={() => setBudget(id)}
             className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-              active ? 'bg-blue text-white' : light ? 'text-white/80 hover:text-white' : 'text-mute hover:text-ink'
+              active ? (light ? 'bg-white text-blue' : 'bg-blue text-white') : light ? 'text-white/85 hover:text-white' : 'text-mute hover:text-ink'
             }`}
           >
             {budgets[id].name}

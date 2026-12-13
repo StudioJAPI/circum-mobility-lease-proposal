@@ -1,12 +1,12 @@
 import { MotionConfig } from 'framer-motion'
 import { Nav } from './components/Nav'
 import { ProposalProvider } from './state'
-import { Audience, Goal, Hero } from './sections/Intro'
-import { Plan } from './sections/Plan'
-import { Measure } from './sections/Measure'
-import { Results } from './sections/Results'
+import { Audience, Goal, Hero, Opportunities } from './sections/Intro'
+import { Campaign, Channels, Roadmap } from './sections/Plan'
+import { Quality, Reporting, Tracking } from './sections/Measure'
+import { Calculator, Forecast } from './sections/Results'
 import { Investment } from './sections/Investment'
-import { Cta, Japieo, Team } from './sections/Closing'
+import { BlogPackages, Comparison, Cta, Team } from './sections/Closing'
 
 export default function App() {
   return (
@@ -16,12 +16,19 @@ export default function App() {
         <main>
           <Hero />
           <Goal />
+          <Opportunities />
           <Audience />
-          <Plan />
-          <Measure />
-          <Results />
+          <Campaign />
+          <Channels />
+          <Roadmap />
+          <Tracking />
+          <Quality />
+          <Reporting />
+          <Forecast />
+          <Calculator />
           <Investment />
-          <Japieo />
+          <Comparison />
+          <BlogPackages />
           <Team />
           <Cta />
         </main>
