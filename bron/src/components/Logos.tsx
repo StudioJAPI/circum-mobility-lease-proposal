@@ -1,7 +1,7 @@
 const base = import.meta.env.BASE_URL
 
 export function JapiLogo({ className = 'h-10 w-auto' }: { className?: string }) {
-  return <img src={`${base}brand/studio-japi-logo.png`} alt="Studio JAPI" className={className} width={500} height={500} />
+  return <img src={`${base}brand/studio-japi-logo.svg`} alt="Studio JAPI" className={`rounded-md ${className}`} width={1500} height={1050} />
 }
 
 export function CircumLogo({ light = false, className = 'h-6 w-auto' }: { light?: boolean; className?: string }) {
