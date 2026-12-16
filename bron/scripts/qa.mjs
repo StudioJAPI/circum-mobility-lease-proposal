@@ -35,7 +35,7 @@ for (const [name, vp] of Object.entries({ desktop: { width: 1440, height: 900 },
     const g = (id) => page.locator(`[data-testid="${id}"]`).innerText()
     results.values = { gm1: await g('growth-month1'), greg: await g('growth-regular'), gp: await g('growth-period'), am1: await g('accelerate-month1'), areg: await g('accelerate-regular'), ap: await g('accelerate-period'), cfg: [await g('cfg-month1'), await g('cfg-regular'), await g('cfg-period')] }
     // interact: select accelerate + 8 videos + leadinfo
-    await page.locator('#investering button', { hasText: 'Kies Accelerate' }).click()
+    await page.locator('#investering button', { hasText: /Accelerate/ }).click()
     await page.locator('#investering label', { hasText: '8 video' }).click()
     await page.locator('#investering label', { hasText: 'Leadinfo' }).click()
     results.valuesAfter = [await g('cfg-month1'), await g('cfg-regular'), await g('cfg-period')]

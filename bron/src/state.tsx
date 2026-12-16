@@ -12,7 +12,7 @@ interface ProposalState {
 const Ctx = createContext<ProposalState | null>(null)
 
 export function ProposalProvider({ children }: { children: ReactNode }) {
-  const [budget, setBudget] = useState<BudgetId>('growth')
+  const [budget, setBudget] = useState<BudgetId>('accelerate')
   const [ext, setExt] = useState<Extensions>(noExtensions)
   const value = useMemo(() => ({ budget, setBudget, ext, setExt }), [budget, ext])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
