@@ -258,7 +258,7 @@ export function Cta() {
           <div className="flex items-center gap-4">
             <CircumLogo light className="h-6 w-auto" />
             <span>×</span>
-            <JapiLogo className="h-10 w-auto" />
+            <span className="rounded-lg bg-white px-2 py-1"><JapiLogo className="h-9 w-auto" /></span>
           </div>
           <p>Vertrouwelijk voorstel · {studioJapi.legal} · KvK {studioJapi.kvk} · Bedragen exclusief btw</p>
         </footer>
