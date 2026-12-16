@@ -99,7 +99,7 @@ export function Comparison() {
         </p>
       </div>
       <Note className="mt-4">
-        Bron: {competitor.source}. Beide zonder externe software, omdat {competitor.name} daarvoor geen bedragen noemt. Alle bedragen exclusief btw.
+        Bron: {competitor.source}. Beide zonder externe software, omdat {competitor.name} daarvoor geen bedragen noemt. Studio JAPI inclusief 20% korting op de opstart. Alle bedragen exclusief btw.
       </Note>
     </Section>
   )

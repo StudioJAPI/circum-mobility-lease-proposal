@@ -1,7 +1,7 @@
 import { ArrowRight, Check, X as Cross } from 'lucide-react'
 import { CircumLogo, CircumMark, JapiLogo } from '../components/Logos'
 import { Kicker, Note, Reveal, Section } from '../components/ui'
-import { fmtEur, managementTotal, setupTotal } from '../lib/calc'
+import { fmtEur, managementTotal, setupGross, setupTotal } from '../lib/calc'
 
 export function Hero() {
   return (
@@ -50,7 +50,7 @@ export function Hero() {
             ['Het doel', 'Zakelijke beslissers de leasetest laten doen en omzetten in aanvragen.'],
             ['Voor wie', 'Ondernemers, directeuren en wagenparkbeheerders die over lease beslissen.'],
             ['Hoe', 'LinkedIn, Meta en retargeting, met meting tot het contract.'],
-            ['Onze kosten', `${fmtEur(setupTotal())} eenmalig en ${fmtEur(managementTotal())} per maand. Het advertentiebudget komt hier los bij.`],
+            ['Onze kosten', `${fmtEur(setupTotal())} eenmalig (20% korting op ${fmtEur(setupGross())}) en ${fmtEur(managementTotal())} per maand. Het advertentiebudget komt hier los bij.`],
           ].map(([t, d]) => (
             <div key={t} className="bg-white p-6">
               <p className="text-sm font-semibold text-blue">{t}</p>

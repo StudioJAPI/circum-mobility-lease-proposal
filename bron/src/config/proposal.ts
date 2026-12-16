@@ -59,6 +59,9 @@ export const setupItems = [
   { label: 'Rapportageomgeving', amount: 200 },
 ]
 
+/** Korting op de eenmalige opstart (0.2 = 20%). */
+export const setupDiscount = 0.2
+
 /** Maandelijkse dienstverlening, gerekend vanaf maand 2. */
 export const managementItems = [
   { label: 'Meta Advertising', amount: 425 },

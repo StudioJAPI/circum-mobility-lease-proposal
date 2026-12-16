@@ -9,6 +9,7 @@ import {
   leadinfo,
   managementItems,
   managementStartMonth,
+  setupDiscount,
   setupItems,
   softwareItems,
   videoOptions,
@@ -19,7 +20,11 @@ import {
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
 
-export const setupTotal = () => sum(setupItems.map((i) => i.amount))
+/** Opstart volgens de prijslijst, vóór korting. */
+export const setupGross = () => sum(setupItems.map((i) => i.amount))
+export const setupDiscountAmount = () => setupGross() * setupDiscount
+/** Opstart die Circum betaalt, ná korting. */
+export const setupTotal = () => setupGross() - setupDiscountAmount()
 export const managementTotal = () => sum(managementItems.map((i) => i.amount))
 export const baseSoftwareTotal = () => sum(softwareItems.map((i) => i.amount))
 export const adBudget = (id: BudgetId) => sum(channelOrder.map((c) => budgets[id].allocation[c]))

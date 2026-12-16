@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  setupGross,
+  setupDiscountAmount,
   adBudget,
   fmtClickRange,
   impressionsOverMonths,
@@ -21,7 +23,11 @@ import { budgets, calculatorDefaults, channelOrder } from '../config/proposal'
 const none: Extensions = { video: 'none', leadinfo: false, extensionsStartMonth: 1 }
 
 describe('basisprijzen', () => {
-  it('eenmalige opstart is €1.650', () => expect(setupTotal()).toBe(1650))
+  it('opstart €1.650 met 20% korting is €1.320', () => {
+    expect(setupGross()).toBe(1650)
+    expect(setupDiscountAmount()).toBe(330)
+    expect(setupTotal()).toBe(1320)
+  })
   it('maandelijkse dienstverlening is €1.200', () => expect(managementTotal()).toBe(1200))
   it('basissoftware is circa €28', () => expect(baseSoftwareTotal()).toBe(28))
   it('software inclusief Leadinfo is circa €97', () => expect(softwareTotal({ leadinfo: true })).toBe(97))
@@ -38,35 +44,35 @@ describe('budgetverdeling', () => {
 })
 
 describe('totale investering', () => {
-  it('Growth: 3.678 / 3.228 / 10.134', () => {
+  it('Growth: 3.348 / 3.228 / 9.804', () => {
     const s = investmentSummary('growth', none)
-    expect(s.month1).toBe(3678)
+    expect(s.month1).toBe(3348)
     expect(s.regular).toBe(3228)
-    expect(s.period).toBe(10134)
+    expect(s.period).toBe(9804)
   })
-  it('Accelerate: 4.678 / 4.228 / 13.134', () => {
+  it('Accelerate: 4.348 / 4.228 / 12.804', () => {
     const s = investmentSummary('accelerate', none)
-    expect(s.month1).toBe(4678)
+    expect(s.month1).toBe(4348)
     expect(s.regular).toBe(4228)
-    expect(s.period).toBe(13134)
+    expect(s.period).toBe(12804)
   })
   it('vier video’s vanaf maand 1 voegt €600 per maand toe', () => {
     const s = investmentSummary('growth', { ...none, video: 'video4' })
-    expect(s.month1).toBe(4278)
+    expect(s.month1).toBe(3948)
     expect(s.regular).toBe(3828)
-    expect(s.period).toBe(10134 + 1800)
+    expect(s.period).toBe(9804 + 1800)
   })
   it('acht video’s vanaf maand 2 voegt €900 toe in maand 2 en 3', () => {
     const s = investmentSummary('accelerate', { ...none, video: 'video8', extensionsStartMonth: 2 })
-    expect(s.month1).toBe(4678)
+    expect(s.month1).toBe(4348)
     expect(s.regular).toBe(5128)
-    expect(s.period).toBe(13134 + 1800)
+    expect(s.period).toBe(12804 + 1800)
   })
   it('Leadinfo voegt €69 per maand toe', () => {
     const s = investmentSummary('growth', { ...none, leadinfo: true })
-    expect(s.month1).toBe(3747)
+    expect(s.month1).toBe(3417)
     expect(s.regular).toBe(3297)
-    expect(s.period).toBe(10134 + 207)
+    expect(s.period).toBe(9804 + 207)
   })
   it('videopakketten zijn exclusief: één video-optie tegelijk', () => {
     const s = investmentSummary('growth', { ...none, video: 'video8' })
@@ -155,7 +161,7 @@ describe('SEO/GEO-blogpakketten', () => {
     expect(blogPackages.some((p) => p.id === recommendedBlogPackage)).toBe(true)
   })
   it('blogpakketten tellen niet mee in de investering', () => {
-    expect(investmentSummary('growth').month1).toBe(3678)
+    expect(investmentSummary('growth').month1).toBe(3348)
   })
 })
 
@@ -172,11 +178,11 @@ describe('vergelijking Hey Marketing', () => {
   })
   it('Studio JAPI bij hetzelfde budget van € 3.000, zonder software', () => {
     const j = japiComparable(3000)
-    expect(j.month1).toBe(4650)
+    expect(j.month1).toBe(4320)
     expect(j.regular).toBe(4200)
-    expect(j.period).toBe(13050)
-    expect(j.fees).toBe(4050)
-    expect(competitorSummary().period - j.period).toBe(1890)
+    expect(j.period).toBe(12720)
+    expect(j.fees).toBe(3720)
+    expect(competitorSummary().period - j.period).toBe(2220)
     expect((competitorSummary().management - j.management) * 12).toBe(6720)
   })
 })
@@ -184,6 +190,6 @@ describe('vergelijking Hey Marketing', () => {
 describe('opstart gelijk aan 22 uur', () => {
   it('eerste jaar bureaukosten verschil met Hey Marketing', () => {
     const h = competitorSummary(); const j = japiComparable(3000)
-    expect(h.setup + h.management * 11 - (j.setup + j.management * 11)).toBe(6930)
+    expect(h.setup + h.management * 11 - (j.setup + j.management * 11)).toBe(7260)
   })
 })

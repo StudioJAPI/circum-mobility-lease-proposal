@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { Kicker, Note, Section } from '../components/ui'
 import { budgetOrder, budgets, googleSearchOption, leadinfo, managementItems, setupItems, softwareItems, softwareSources, videoOptions, videoOrder, type BudgetId } from '../config/proposal'
-import { adBudget, baseSoftwareTotal, fmtEur, investmentSummary, managementTotal, noExtensions, setupTotal } from '../lib/calc'
+import { adBudget, baseSoftwareTotal, fmtEur, investmentSummary, managementTotal, noExtensions, setupDiscountAmount, setupGross, setupTotal } from '../lib/calc'
 import { useProposal } from '../state'
 
 function Card({ id }: { id: BudgetId }) {
@@ -24,7 +24,8 @@ function Card({ id }: { id: BudgetId }) {
         <div className="mt-2 flex items-end justify-between gap-4">
           <p><span className="num text-4xl font-medium">{fmtEur(managementTotal())}</span> <span className="text-sm text-mute">per maand, vanaf maand 2</span></p>
         </div>
-        <p className="mt-1 text-sm text-mute">Plus {fmtEur(setupTotal())} eenmalig voor de opstart in maand 1.</p>
+        <p className="mt-1 text-sm text-mute">Plus <span className="line-through">{fmtEur(setupGross())}</span> <strong className="font-semibold text-ink">{fmtEur(setupTotal())}</strong> eenmalig voor de opstart in maand 1.</p>
+        <span className="mt-2 inline-flex rounded-full bg-sun px-3 py-1 text-xs font-semibold text-ink">20% korting op de opstart</span>
       </div>
 
       <div className={`mt-3 rounded-xl2 border-2 border-dashed p-5 ${active ? 'border-white/40' : 'border-line'}`}>
@@ -65,7 +66,7 @@ function Details() {
         <div className="grid gap-8 lg:grid-cols-3">
           <div>
             <p className="font-semibold">Eenmalige opstart</p>
-            <table className="tbl mt-2 w-full text-sm"><tbody>{rows(setupItems)}<tr className="font-semibold"><td>Totaal</td><td className="num text-right">{fmtEur(setupTotal())}</td></tr></tbody></table>
+            <table className="tbl mt-2 w-full text-sm"><tbody>{rows(setupItems)}<tr><td>Subtotaal</td><td className="num text-right">{fmtEur(setupGross())}</td></tr><tr className="text-blue"><td>Korting 20%</td><td className="num text-right">- {fmtEur(setupDiscountAmount())}</td></tr><tr className="font-semibold"><td>Totaal</td><td className="num text-right">{fmtEur(setupTotal())}</td></tr></tbody></table>
             <p className="mt-2 text-xs text-mute">Inclusief het campagnebeheer in maand 1. Gelijk bij beide budgetten.</p>
           </div>
           <div>
@@ -141,7 +142,7 @@ function Options() {
           <p className="text-sm font-semibold text-sun">Uw overzicht</p>
           <p className="mt-1 text-xl font-medium">{budgets[budget].name}{ext.video !== 'none' ? ` + ${ext.video === 'video4' ? '4' : '8'} video’s` : ''}{ext.leadinfo ? ' + Leadinfo' : ''}</p>
           <dl className="mt-6 space-y-2 border-b border-white/20 pb-4 text-sm">
-            <div className="flex justify-between"><dt className="text-white/70">Studio JAPI, eenmalig</dt><dd className="num">{fmtEur(setupTotal())}</dd></div>
+            <div className="flex justify-between"><dt className="text-white/70">Studio JAPI, eenmalig (20% korting)</dt><dd className="num">{fmtEur(setupTotal())}</dd></div>
             <div className="flex justify-between"><dt className="text-white/70">Studio JAPI, per maand{ext.video !== 'none' ? ' incl. video' : ''}</dt><dd className="num">{fmtEur(managementTotal() + videoOptions[ext.video].amount)}</dd></div>
             <div className="flex justify-between"><dt className="text-white/70">Advertentiebudget, per maand</dt><dd className="num">{fmtEur(adBudget(budget))}</dd></div>
             <div className="flex justify-between"><dt className="text-white/70">Software, per maand</dt><dd className="num">circa {fmtEur(baseSoftwareTotal() + (ext.leadinfo ? leadinfo.amount : 0))}</dd></div>
@@ -165,7 +166,7 @@ export function Investment() {
       <Kicker no="10">Investering</Kicker>
       <div className="grid gap-6 lg:grid-cols-12">
         <h2 className="h2 lg:col-span-7">Onze kosten en uw advertentiebudget, apart in beeld.</h2>
-        <p className="lead lg:col-span-5">Onze vergoeding is bij beide opties gelijk: {fmtEur(setupTotal())} eenmalig en {fmtEur(managementTotal())} per maand. U kiest alleen hoeveel advertentiebudget u rechtstreeks aan Meta en LinkedIn betaalt.</p>
+        <p className="lead lg:col-span-5">Onze vergoeding is bij beide opties gelijk: {fmtEur(setupTotal())} eenmalig (met 20% korting op de opstart) en {fmtEur(managementTotal())} per maand. U kiest alleen hoeveel advertentiebudget u rechtstreeks aan Meta en LinkedIn betaalt.</p>
       </div>
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {budgetOrder.map((id) => <Card key={id} id={id} />)}
