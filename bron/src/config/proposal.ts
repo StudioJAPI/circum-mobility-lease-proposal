@@ -36,7 +36,7 @@ export const budgets: Record<BudgetId, BudgetOption> = {
     tagline: 'Gecontroleerd groeien.',
     description:
       'Een geschikte mogelijkheid om gecontroleerd te starten, eerste campagnedata te verzamelen en kansrijke proposities te identificeren.',
-    allocation: { meta: 950, linkedin: 800, retargeting: 250 },
+    allocation: { meta: 850, linkedin: 750, retargeting: 400 },
   },
   accelerate: {
     id: 'accelerate',
@@ -44,7 +44,7 @@ export const budgets: Record<BudgetId, BudgetOption> = {
     tagline: 'Versneld groeien.',
     description:
       'Een uitgebreidere investering waarmee meer zichtbaarheid, dataverzameling en creatieve experimenten mogelijk zijn.',
-    allocation: { meta: 1400, linkedin: 1250, retargeting: 350 },
+    allocation: { meta: 1300, linkedin: 1100, retargeting: 600 },
   },
 }
 
@@ -139,9 +139,9 @@ export const cpcAssumptions: Record<ChannelId, { min: number; max: number }> = {
 
 /** Drie illustratieve leadscenario's. */
 export const leadScenarios = [
-  { id: 'voorzichtig', label: 'Voorzichtig', clicks: { growth: 650, accelerate: 960 }, conversion: 0.01 },
+  { id: 'voorzichtig', label: 'Voorzichtig', clicks: { growth: 680, accelerate: 1020 }, conversion: 0.01 },
   { id: 'midden', label: 'Midden', clicks: { growth: 1100, accelerate: 1650 }, conversion: 0.02 },
-  { id: 'gunstig', label: 'Gunstig', clicks: { growth: 1635, accelerate: 2395 }, conversion: 0.03 },
+  { id: 'gunstig', label: 'Gunstig', clicks: { growth: 1690, accelerate: 2560 }, conversion: 0.03 },
 ] as const
 
 /** Standaardwaarden rendementscalculator (fictief en aanpasbaar). */

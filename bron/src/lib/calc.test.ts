@@ -37,8 +37,8 @@ describe('budgetverdeling', () => {
   it('Growth telt op tot €2.000', () => expect(adBudget('growth')).toBe(2000))
   it('Accelerate telt op tot €3.000', () => expect(adBudget('accelerate')).toBe(3000))
   it('verdeling klopt per kanaal', () => {
-    expect(budgets.growth.allocation).toEqual({ meta: 950, linkedin: 800, retargeting: 250 })
-    expect(budgets.accelerate.allocation).toEqual({ meta: 1400, linkedin: 1250, retargeting: 350 })
+    expect(budgets.growth.allocation).toEqual({ meta: 850, linkedin: 750, retargeting: 400 })
+    expect(budgets.accelerate.allocation).toEqual({ meta: 1300, linkedin: 1100, retargeting: 600 })
     expect(channelOrder).toHaveLength(3)
   })
 })
@@ -84,18 +84,18 @@ describe('zichtbaarheid en klikken', () => {
   it('maandelijkse vertoningen afgerond', () => {
     const g = totalImpressions('growth')
     const a = totalImpressions('accelerate')
-    expect(roundTo(g.min, 1000)).toBe(70000)
-    expect(roundTo(g.max, 1000)).toBe(140000)
-    expect(roundTo(a.min, 1000)).toBe(103000)
-    expect(roundTo(a.max, 1000)).toBe(206000)
+    expect(roundTo(g.min, 1000)).toBe(72000)
+    expect(roundTo(g.max, 1000)).toBe(144000)
+    expect(roundTo(a.min, 1000)).toBe(109000)
+    expect(roundTo(a.max, 1000)).toBe(218000)
   })
   it('maandelijkse klikken afgerond', () => {
     const g = totalClicks('growth')
     const a = totalClicks('accelerate')
-    expect(roundTo(g.min, 10)).toBe(650)
-    expect(roundTo(g.max, 5)).toBe(1635)
-    expect(roundTo(a.min, 10)).toBe(960)
-    expect(roundTo(a.max, 5)).toBe(2395)
+    expect(roundTo(g.min, 10)).toBe(680)
+    expect(roundTo(g.max, 5)).toBe(1690)
+    expect(roundTo(a.min, 10)).toBe(1020)
+    expect(roundTo(a.max, 5)).toBe(2560)
   })
   it('klikken bij gemiddelde klikprijs', () => {
     expect(clicksAtCpc('growth', 2)).toBe(1000)
@@ -104,9 +104,9 @@ describe('zichtbaarheid en klikken', () => {
 })
 
 describe('leadscenario’s', () => {
-  it('Growth 7 / 22 / 49 en Accelerate 10 / 33 / 72', () => {
-    expect(scenarioResults('growth').map((s) => s.roundedLeads)).toEqual([7, 22, 49])
-    expect(scenarioResults('accelerate').map((s) => s.roundedLeads)).toEqual([10, 33, 72])
+  it('Growth 7 / 22 / 51 en Accelerate 10 / 33 / 77', () => {
+    expect(scenarioResults('growth').map((s) => s.roundedLeads)).toEqual([7, 22, 51])
+    expect(scenarioResults('accelerate').map((s) => s.roundedLeads)).toEqual([10, 33, 77])
   })
   it('advertentiekosten per aanvraag middenscenario circa €91', () => {
     expect(Math.round(scenarioResults('growth')[1].adCostPerLead!)).toBe(91)
@@ -142,13 +142,13 @@ describe('rendementscalculator', () => {
 })
 
 describe('presentatie bandbreedtes', () => {
-  it('klikken 650 tot 1.635 en 960 tot 2.395', () => {
-    expect(fmtClickRange(totalClicks('growth')).replace(/\s/g, '')).toBe('650tot1.635')
-    expect(fmtClickRange(totalClicks('accelerate')).replace(/\s/g, '')).toBe('960tot2.395')
+  it('klikken 680 tot 1.690 en 1.020 tot 2.560', () => {
+    expect(fmtClickRange(totalClicks('growth')).replace(/\s/g, '')).toBe('680tot1.690')
+    expect(fmtClickRange(totalClicks('accelerate')).replace(/\s/g, '')).toBe('1.020tot2.560')
   })
-  it('drie maanden vertoningen 210.000 tot 420.000 en 309.000 tot 618.000', () => {
-    expect(impressionsOverMonths(totalImpressions('growth'), 3)).toEqual({ min: 210000, max: 420000 })
-    expect(impressionsOverMonths(totalImpressions('accelerate'), 3)).toEqual({ min: 309000, max: 618000 })
+  it('drie maanden vertoningen 216.000 tot 432.000 en 327.000 tot 654.000', () => {
+    expect(impressionsOverMonths(totalImpressions('growth'), 3)).toEqual({ min: 216000, max: 432000 })
+    expect(impressionsOverMonths(totalImpressions('accelerate'), 3)).toEqual({ min: 327000, max: 654000 })
   })
 })
 
